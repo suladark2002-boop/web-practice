@@ -51,6 +51,38 @@
                 <div><span>Электрон саны</span><strong id="element-electrons">1</strong></div>
                 <div><span>Қолданылуы</span><strong id="element-use">Жанармай, ас тұзы өндірісі</strong></div>
               </div>
+              <button class="btn primary mixer-add-selected" id="mixer-add-selected" type="button">Колбаға қосу <span>＋</span></button>
+            </div>
+          </div>
+          <div class="reaction-mixer" id="reaction-mixer">
+            <div class="mixer-header">
+              <div>
+                <p class="eyebrow">Виртуалды лаб</p>
+                <h3>Элементтерді араластыр</h3>
+              </div>
+              <button class="mixer-reset" id="mixer-reset" type="button">Тазалау ↻</button>
+            </div>
+            <div class="mixer-grid">
+              <div class="mixer-shelf" aria-label="Қосылған элементтер">
+                <p>Колбаға қосылғаны</p>
+                <div class="mixer-symbols" id="mixer-symbols">
+                  <span class="mixer-empty">Әлі бос</span>
+                </div>
+              </div>
+              <div class="mixer-flask-wrap">
+                <div class="mixer-flask" id="mixer-flask" aria-live="polite">
+                  <span class="flask-neck"></span>
+                  <div class="flask-liquid"></div>
+                  <div class="flask-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <strong id="mixer-result-symbol">?</strong>
+                </div>
+                <span class="flask-glow"></span>
+              </div>
+              <div class="mixer-result">
+                <span id="mixer-result-label">Қоспа дайын емес</span>
+                <h4 id="mixer-result-name">Элементтерді біртіндеп қосыңыз</h4>
+                <p id="mixer-result-info">Периодтық кестеден элемент таңдап, «Колбаға қосу» батырмасын басыңыз.</p>
+              </div>
             </div>
           </div>
         </article>

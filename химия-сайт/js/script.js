@@ -67,6 +67,7 @@ if (periodicTable) {
   };
   const categoryNames = {metal:"Металл",nonmetal:"Металл емес",metalloid:"Жартылай металл",noble:"Инертті газ"};
   const categoryColors = {metal:"#62a5d8",nonmetal:"#58bda5",metalloid:"#e0ad52",noble:"#9c89dc"};
+  let selectedElement = null;
   const lanthanides = document.querySelector("#lanthanide-table");
   const actinides = document.querySelector("#actinide-table");
   elements.forEach(([number,symbol,name,mass,category]) => {
@@ -115,6 +116,7 @@ if (periodicTable) {
     element.addEventListener("click", () => {
       document.querySelectorAll(".periodic-table .element, .series-table .element").forEach((item) => item.classList.remove("selected"));
       element.classList.add("selected");
+      selectedElement = element;
       const lab = document.querySelector("#element-lab");
       lab.style.setProperty("--element-color", element.dataset.color);
       lab.style.setProperty("--element-glow", `${element.dataset.color}55`);
@@ -149,6 +151,108 @@ if (periodicTable) {
       searchHint.textContent = query
         ? (matches ? `${matches} элемент табылды. Элементті басып, мәліметін көріңіз.` : "Сәйкес элемент табылмады. Атауын немесе таңбасын тексеріңіз.")
         : "118 элементтің бірін таңдап, қасиеттерін көріңіз.";
+    });
+  }
+
+  const addToMixerButton = document.querySelector("#mixer-add-selected");
+  const mixerSymbols = document.querySelector("#mixer-symbols");
+  const mixerFlask = document.querySelector("#mixer-flask");
+  const mixerReset = document.querySelector("#mixer-reset");
+  const mixerResultLabel = document.querySelector("#mixer-result-label");
+  const mixerResultName = document.querySelector("#mixer-result-name");
+  const mixerResultInfo = document.querySelector("#mixer-result-info");
+  const mixerResultSymbol = document.querySelector("#mixer-result-symbol");
+
+  if (addToMixerButton && mixerSymbols) {
+    const mixerElements = [];
+    const recipes = [
+      { symbols: ["H","H","O"], formula: "H₂O", name: "Су", info: "Сутегі мен оттегі бірігіп, суды түзеді.", color: "#55c7f3" },
+      { symbols: ["H","H","H","H","C"], formula: "CH₄", name: "Метан", info: "Бір көміртек және төрт сутегі атомы метан молекуласын құрайды.", color: "#75dbc7" },
+      { symbols: ["H","H","Cl","Cl"], formula: "H₂Cl₂", name: "Тұз қышқылы молекулалық қоспа", info: "Сутегі мен хлор атомдары химиялық реакцияға ұшырауы мүмкін.", color: "#b4c5e8" },
+      { symbols: ["H","Cl"], formula: "HCl", name: "Тұз қышқылы", info: "Сутегі мен хлордың қосылысынан тұз қышқылы түзіледі.", color: "#79d8b4" },
+      { symbols: ["Na","Cl"], formula: "NaCl", name: "Ас тұзы", info: "Натрий мен хлор натрий хлоридін — ас тұзын түзеді.", color: "#cfd8ef" },
+      { symbols: ["Na","H","O"], formula: "NaOH", name: "Натрий гидроксиді", info: "Натрий, сутегі және оттегі натрий гидроксидін түзеді.", color: "#70dcb9" },
+      { symbols: ["C","O","O"], formula: "CO₂", name: "Көмірқышқыл газ", info: "Көміртек және оттегі көмірқышқыл газын түзеді.", color: "#bac8dc" },
+      { symbols: ["S","O","O"], formula: "SO₂", name: "Күкірт диоксиді", info: "Күкірт және оттегі күкірт диоксидін түзеді.", color: "#efd08a" },
+      { symbols: ["Mg","O"], formula: "MgO", name: "Магний оксиді", info: "Магний оттегімен қоса отырып, ақ ұнтақ — магний оксидін түзеді.", color: "#e6edf7" },
+      { symbols: ["Ca","O"], formula: "CaO", name: "Өртем тұз", info: "Кальций мен оттегі кальций оксидін түзеді.", color: "#ece4b9" },
+      { symbols: ["Cu","O"], formula: "CuO", name: "Мыс(II) оксиді", info: "Мыс оттегімен реакцияға түсіп, қара мыс оксидін түзеді.", color: "#5a5e69" },
+      { symbols: ["Fe","Fe","O","O","O"], formula: "Fe₂O₃", name: "Темір(III) оксиді", info: "Темір мен оттегіден темір оксиді түзіледі.", color: "#ca8a64" },
+      { symbols: ["Na","Na","O"], formula: "Na₂O", name: "Натрий оксиді", info: "Натрий мен оттегі натрий оксидін түзеді.", color: "#b5b9d2" },
+      { symbols: ["K","Cl"], formula: "KCl", name: "Калий хлориді", info: "Калий мен хлор калий хлоридін — тұздық қоспаны түзеді.", color: "#f0b2b6" },
+      { symbols: ["N","H","H","H"], formula: "NH₃", name: "Аммиак", info: "Азот және сутегі аммиак молекуласын түзеді.", color: "#69b8ce" },
+      { symbols: ["O","O"], formula: "O₂", name: "Оттегі молекуласы", info: "Екі оттегі атомы оттегі молекуласын түзеді.", color: "#66c8f1" },
+      { symbols: ["H","H"], formula: "H₂", name: "Сутегі молекуласы", info: "Екі сутегі атомы сутегі молекуласын түзеді.", color: "#9da9ec" }
+    ];
+
+    const countsKey = (items) => {
+      const counts = {};
+      items.forEach((symbol) => counts[symbol] = (counts[symbol] || 0) + 1);
+      return Object.keys(counts).sort().map((symbol) => `${symbol}:${counts[symbol]}`).join("|");
+    };
+    const recipeKey = (symbols) => countsKey(symbols);
+
+    const renderMixer = () => {
+      if (!mixerElements.length) {
+        mixerSymbols.innerHTML = '<span class="mixer-empty">Әлі бос</span>';
+      } else {
+        mixerSymbols.replaceChildren();
+        mixerElements.forEach((item) => {
+          const chip = document.createElement("span");
+          chip.className = "mixer-element-chip";
+          chip.textContent = item.symbol;
+          chip.title = item.name;
+          mixerSymbols.append(chip);
+        });
+      }
+
+      const recipe = recipes.find((item) => recipeKey(item.symbols) === countsKey(mixerElements.map((item) => item.symbol)));
+      mixerFlask.classList.toggle("active", mixerElements.length > 0);
+      mixerFlask.classList.remove("react");
+      void mixerFlask.offsetWidth;
+
+      if (recipe) {
+        mixerFlask.classList.add("react", "active");
+        mixerFlask.style.setProperty("--liquid", recipe.color);
+        mixerFlask.parentElement.style.setProperty("--mixer-glow", `${recipe.color}55`);
+        mixerResultLabel.textContent = "Жаңа зат түзіледі";
+        mixerResultName.textContent = `${recipe.name} · ${recipe.formula}`;
+        mixerResultInfo.textContent = recipe.info;
+        mixerResultSymbol.textContent = recipe.formula;
+      } else if (mixerElements.length >= 2) {
+        mixerFlask.style.setProperty("--liquid", "#8b7ee8");
+        mixerFlask.parentElement.style.setProperty("--mixer-glow", "rgba(139,126,232,.32)");
+        mixerResultLabel.textContent = "Қоспа";
+        mixerResultName.textContent = "Әзірге белгілі реакция жоқ";
+        mixerResultInfo.textContent = "Басқа элемент комбинациясын қолданып көріңіз.";
+        mixerResultSymbol.textContent = mixerElements.length;
+      } else {
+        mixerFlask.style.setProperty("--liquid", "#6f62ec");
+        mixerFlask.parentElement.style.setProperty("--mixer-glow", "rgba(110,98,236,.22)");
+        mixerResultLabel.textContent = mixerElements.length ? "Қосу жалғасуда" : "Қоспа дайын емес";
+        mixerResultName.textContent = mixerElements.length ? `${mixerElements[0].name} қосылды` : "Элементтерді біртіндеп қосыңыз";
+        mixerResultInfo.textContent = mixerElements.length ? "Енді реакцияға түсетін екінші элементті таңдаңыз." : "Периодтық кестеден элемент таңдап, «Колбаға қосу» батырмасын басыңыз.";
+        mixerResultSymbol.textContent = mixerElements.length ? mixerElements[0].symbol : "?";
+      }
+    };
+
+    addToMixerButton.addEventListener("click", () => {
+      if (!selectedElement) return;
+      if (mixerElements.length >= 8) {
+        mixerResultLabel.textContent = "Колба толды";
+        mixerResultInfo.textContent = "Жаңа тәжірибе бастау үшін «Тазалау» батырмасын басыңыз.";
+        return;
+      }
+      mixerElements.push({
+        symbol: selectedElement.dataset.symbol,
+        name: selectedElement.dataset.name
+      });
+      renderMixer();
+    });
+
+    mixerReset.addEventListener("click", () => {
+      mixerElements.length = 0;
+      renderMixer();
     });
   }
 }
