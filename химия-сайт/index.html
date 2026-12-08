@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Химия LAB — интерактивті виртуал химия зертханасы">
+  <title>Химия LAB — Басты бет</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Негізгі мәзір">
+      <a class="brand" href="index.html" aria-label="Химия LAB басты беті">
+        <span class="brand-mark"><img src="assets/logo.svg" alt=""></span>
+        <span><strong>Химия</strong> LAB</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a class="active" href="index.html">Басты бет</a>
+        <a href="theory.html">Теория</a>
+        <a href="experiments.html">Тәжірибелер</a>
+        <a href="interactive.html">Интерактив</a>
+        <a href="team.html">Команда</a>
+
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Виртуал химия зертханасы</p>
+          <h1>Химияны <span>ашыңыз</span></h1>
+          <p class="hero-text">Теорияны үйреніп, тәжірибелермен танысыңыз және химиялық заңдылықтарды интерактивті тапсырмалар арқылы тексеріңіз.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="interactive.html">Тест тапсыру <span>→</span></a>
+            <a class="btn secondary" href="theory.html">Теорияны оқу</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Химиялық құралдар иллюстрациясы">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="molecule" aria-label="Химиялық колба">
+            <img src="assets/logo.svg" alt="">
+          </div>
+          <div class="bubble bubble-a">H</div><div class="bubble bubble-b">O</div><div class="bubble bubble-c">Na</div>
+        </div>
+      </div>
+    </section>
+    <section class="element-of-day-section">
+      <div class="container element-of-day">
+        <div class="element-orbit-art" aria-hidden="true"><span>⚛</span><i></i><i></i><i></i></div>
+        <div class="element-of-day-copy">
+          <p class="eyebrow">Шағын жаңалық · интерактив</p>
+          <h2>Кездейсоқ элементті аш</h2>
+          <p id="daily-element-fact" aria-live="polite">Бір батырманы басып, химия әлемінен жаңа факт біліп ал.</p>
+          <button class="btn discovery-button" id="discover-element" type="button">Элементті аш <span aria-hidden="true">✦</span></button>
+        </div>
+        <div class="element-reveal" id="element-reveal" aria-live="polite"><span class="reveal-number">—</span><strong>?</strong><span>БҮГІНГІ ЭЛЕМЕНТ</span></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Зертхана бөлімдері</p><h2>Білуді жетілдіріңіз</h2></div><p>Әр бөлім химияны бірізді және қызықты түрде үйренуге арналған.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="icon-box"><img src="assets/icon-periodic.svg" alt="" loading="lazy"></div><h3>Периодтық кесте</h3><p>Химиялық элементтердің орналасуы, қасиеттері және маңызын зерттеңіз.</p><a href="theory.html#periodic">Толығырақ →</a></article>
+          <article class="feature-card"><div class="icon-box"><img src="assets/icon-reactions.svg" alt="" loading="lazy"></div><h3>Химиялық реакциялар</h3><p>Реакция түрлері мен оларды бақылаудың негізгі белгілерін үйреніңіз.</p><a href="theory.html#reactions">Толығырақ →</a></article>
+          <article class="feature-card"><div class="icon-box"><img src="assets/icon-experiments.svg" alt="" loading="lazy"></div><h3>Тәжірибелер</h3><p>Қауіпсіздік ережелерімен бірге қарапайым зертханалық жұмыстарды орындаңыз.</p><a href="experiments.html">Толығырақ →</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="section soft-section"><div class="container stats"><div><strong>118</strong><span>химиялық элемент</span></div><div><strong>3+</strong><span>тәжірибе</span></div><div><strong>5</strong><span>сайт беті</span></div><div><strong>100%</strong><span>қауіпсіз оқу</span></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-grid"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.svg" alt=""></span><span><strong>Химия</strong> LAB</span></a><p>Білім мен тәжірибені байланыстыратын виртуал зертхана.</p><p>© 2026 1-топ. Барлық құқық қорғалған.</p></div></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

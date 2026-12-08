@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="75 70 110 130" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="104" y1="79" x2="161" y2="184" gradientUnits="userSpaceOnUse"><stop stop-color="#7768F5"/><stop offset="1" stop-color="#5148D8"/></linearGradient>
+  </defs>
+  <path d="M111 83h34M118 83v37l-30 49a7 7 0 0 0 6 11h76a7 7 0 0 0 6-11l-30-49V83" stroke="url(#glass)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M101 151h54l17 28H84l17-28Z" fill="#68DED0" fill-opacity=".72"/>
+  <path d="M108 151h41" stroke="#5148D8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="137" r="4" fill="#28BFAF"/><circle cx="139" cy="128" r="3.5" fill="#28BFAF"/>
+</svg>

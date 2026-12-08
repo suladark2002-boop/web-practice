@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактив — Химия LAB</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="nav container" aria-label="Негізгі мәзір">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.svg" alt=""></span><span><strong>Химия</strong> LAB</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <div class="nav-links" id="nav-links"><a href="index.html">Басты бет</a><a href="theory.html">Теория</a><a href="experiments.html">Тәжірибелер</a><a class="active" href="interactive.html">Интерактив</a><a href="team.html">Команда</a></div>
+  </nav></header>
+  <main>
+    <section class="page-banner"><div class="container"><p class="eyebrow">Білімді тексеру</p><h1>Химия викторинасы</h1><p>5 сұраққа жауап беріп, өз біліміңді тексер.</p></div></section>
+    <section class="section"><div class="container quiz-layout">
+      <aside class="quiz-side"><div class="quiz-score"><span id="score">0</span><small>ұпай</small></div><p>Үздік нәтиже: <strong id="best-score">0</strong></p><div class="quiz-streak" id="quiz-streak">Қатарынан: 0</div></aside>
+      <section class="quiz-card" aria-label="Химия викторинасы">
+        <div class="quiz-progress-row"><span id="quiz-step">Дайынсың ба?</span><span id="quiz-progress-text">8 сұрақ</span></div>
+        <div class="quiz-progress-track"><span id="quiz-progress"></span></div>
+        <div id="quiz-game" aria-live="polite"></div>
+        <p class="quiz-result" id="quiz-result" aria-live="polite">Дұрыс жауапқа 10 ұпай, ал қатарынан дұрыс жауаптарға бонустық ұпай беріледі.</p>
+        <button class="btn primary quiz-next" id="quiz-next" type="button" hidden>Келесі сұрақ <span>→</span></button>
+      </section>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container footer-grid"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.svg" alt=""></span><span><strong>Химия</strong> LAB</span></a><p>Білім мен тәжірибені байланыстыратын виртуал зертхана.</p><p>© 2026 1-топ</p></div></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
