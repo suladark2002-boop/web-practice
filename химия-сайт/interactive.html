@@ -14,7 +14,17 @@
     <section class="section"><div class="container quiz-layout">
       <aside class="quiz-side"><div class="quiz-score"><span id="score">0</span><small>ұпай</small></div><p>Үздік нәтиже: <strong id="best-score">0</strong></p><div class="quiz-streak" id="quiz-streak">Қатарынан: 0</div></aside>
       <section class="quiz-card" aria-label="Химия викторинасы">
-        <div class="quiz-progress-row"><span id="quiz-step">Дайынсың ба?</span><span id="quiz-progress-text">8 сұрақ</span></div>
+        <div class="quiz-difficulty" id="quiz-difficulty" aria-label="Викторина деңгейі">
+          <button class="difficulty-button active" type="button" data-difficulty="easy">Оңай</button>
+          <button class="difficulty-button" type="button" data-difficulty="medium">Орташа</button>
+          <button class="difficulty-button" type="button" data-difficulty="hard">Қиын</button>
+        </div>
+        <div class="quiz-timer-row">
+          <span>Уақытқа викторина</span>
+          <strong id="quiz-timer">0:30</strong>
+          <button class="timer-toggle" id="quiz-timer-toggle" type="button" aria-pressed="true">Өшіру</button>
+        </div>
+        <div class="quiz-progress-row"><span id="quiz-step">Дайынсың ба?</span><span id="quiz-progress-text">4 сұрақ</span></div>
         <div class="quiz-progress-track"><span id="quiz-progress"></span></div>
         <div id="quiz-game" aria-live="polite"></div>
         <p class="quiz-result" id="quiz-result" aria-live="polite">Дұрыс жауапқа 10 ұпай, ал қатарынан дұрыс жауаптарға бонустық ұпай беріледі.</p>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="50" x2="1100" y2="670" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101B31"/>
+      <stop offset="1" stop-color="#263E80"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 320 -390 0 650 385)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28D7BE" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#28D7BE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="460" y1="240" x2="770" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".78"/>
+      <stop offset=".45" stop-color="#B8F3EB" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#FFF" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="610" y1="400" x2="610" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46D9C4" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#6B70F5" stop-opacity=".82"/>
+    </linearGradient>
+    <filter id="blur" x="275" y="14" width="730" height="710" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1280v720H0z"/>
+  <path fill="url(#glow)" d="M0 0h1280v720H0z"/>
+  <ellipse cx="640" cy="574" fill="#000" fill-opacity=".22" rx="290" ry="40" filter="url(#blur)"/>
+  <g stroke="#9AB0FF" stroke-opacity=".28">
+    <ellipse cx="640" cy="360" rx="495" ry="168" transform="rotate(-17 640 360)"/>
+    <ellipse cx="640" cy="360" rx="470" ry="206" transform="rotate(26 640 360)"/>
+  </g>
+  <g fill="#F5C518">
+    <circle cx="194" cy="262" r="8"/><circle cx="1068" cy="205" r="6"/><circle cx="991" cy="562" r="9"/>
+  </g>
+  <g stroke="#D9E7FF" stroke-opacity=".86" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M540 236v70l-116 226a35 35 0 0 0 31 52h370a35 35 0 0 0 31-52L740 306v-70"/>
+    <path d="M520 236h240"/>
+  </g>
+  <path fill="url(#glass)" d="M548 316 442 524a19 19 0 0 0 17 28h354a19 19 0 0 0 17-28L724 316H548Z"/>
+  <path fill="url(#liquid)" d="m503 407-60 117a19 19 0 0 0 16 28h354a19 19 0 0 0 17-28l-60-117H503Z"/>
+  <path stroke="#FFF" stroke-opacity=".62" stroke-width="8" d="M518 408h265"/>
+  <g fill="#DFFBFA" stroke="#FFF" stroke-width="4">
+    <circle cx="543" cy="480" r="15"/><circle cx="597" cy="442" r="10"/><circle cx="691" cy="488" r="18"/>
+    <circle cx="742" cy="452" r="11"/><circle cx="642" cy="515" r="9"/>
+  </g>
+  <g stroke="#DBE5FF" stroke-width="5">
+    <path d="m897 225 58 35m-58-35-37 56m37-56 40-53"/>
+    <circle cx="897" cy="225" r="19" fill="#725EF1"/><circle cx="955" cy="260" r="14" fill="#46D9C4"/>
+    <circle cx="860" cy="281" r="13" fill="#F5C518"/><circle cx="937" cy="172" r="12" fill="#46D9C4"/>
+  </g>
+  <g fill="#FFF" fill-opacity=".72"><circle cx="326" cy="177" r="4"/><circle cx="936" cy="481" r="4"/><circle cx="325" cy="532" r="5"/><circle cx="793" cy="151" r="4"/></g>
+</svg>

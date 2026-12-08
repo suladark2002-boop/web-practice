@@ -27,6 +27,13 @@
             <span><i class="legend-dot metalloid"></i> Жартылай металл</span>
             <span><i class="legend-dot noble"></i> Инертті газ</span>
           </div>
+          <div class="element-filters" id="element-filters" aria-label="Элемент категориясын сүзу">
+            <button class="element-filter active" type="button" data-category="all">Барлығы</button>
+            <button class="element-filter" type="button" data-category="Металл">Металл</button>
+            <button class="element-filter" type="button" data-category="Металл емес">Металл емес</button>
+            <button class="element-filter" type="button" data-category="Жартылай металл">Жартылай металл</button>
+            <button class="element-filter" type="button" data-category="Инертті газ">Инертті газдар</button>
+          </div>
           <label class="element-search-label" for="element-search">Элементті іздеу</label>
           <input class="element-search" id="element-search" type="search" placeholder="Атауы немесе таңбасы: мысалы, Оттегі / O" autocomplete="off">
           <p class="search-hint" id="element-search-hint" aria-live="polite">118 элементтің бірін таңдап, қасиеттерін көріңіз.</p>
@@ -54,6 +61,28 @@
               <button class="btn primary mixer-add-selected" id="mixer-add-selected" type="button">Колбаға қосу <span>＋</span></button>
             </div>
           </div>
+          <section class="molecule-builder" aria-labelledby="molecule-builder-title">
+            <div class="molecule-builder-heading">
+              <div><p class="eyebrow">Молекула құрастыру</p><h3 id="molecule-builder-title">Атомдарды модельге сүйреп апарыңыз</h3></div>
+              <button class="molecule-reset" id="molecule-reset" type="button">Тазалау ↻</button>
+            </div>
+            <div class="molecule-palette" aria-label="Атомдар">
+              <button type="button" draggable="true" data-symbol="H" class="atom-token atom-h" title="Сутегі">H</button>
+              <button type="button" draggable="true" data-symbol="O" class="atom-token atom-o" title="Оттегі">O</button>
+              <button type="button" draggable="true" data-symbol="C" class="atom-token atom-c" title="Көміртек">C</button>
+              <button type="button" draggable="true" data-symbol="N" class="atom-token atom-n" title="Азот">N</button>
+              <button type="button" draggable="true" data-symbol="Na" class="atom-token atom-na" title="Натрий">Na</button>
+              <button type="button" draggable="true" data-symbol="Cl" class="atom-token atom-cl" title="Хлор">Cl</button>
+            </div>
+            <div class="molecule-canvas" id="molecule-canvas" aria-live="polite">
+              <span class="molecule-placeholder">Атомдарды мына жерге сүйреңіз</span>
+            </div>
+            <div class="molecule-result" id="molecule-result">
+              <span>Құрастырылған модель</span>
+              <strong>Әлі молекула жоқ</strong>
+              <p>Атомдарды дұрыс ретпен қосып, молекула табыңыз.</p>
+            </div>
+          </section>
           <div class="reaction-mixer" id="reaction-mixer">
             <div class="mixer-header">
               <div>
@@ -74,6 +103,9 @@
                   <span class="flask-neck"></span>
                   <div class="flask-liquid"></div>
                   <div class="flask-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <div class="mixer-effects" id="mixer-effects" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
                   <strong id="mixer-result-symbol">?</strong>
                 </div>
                 <span class="flask-glow"></span>

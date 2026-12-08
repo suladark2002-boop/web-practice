@@ -139,18 +139,37 @@ if (periodicTable) {
   const searchHint = document.querySelector("#element-search-hint");
   if (elementSearch) {
     const allElements = [...document.querySelectorAll(".periodic-table .element, .series-table .element")];
-    elementSearch.addEventListener("input", () => {
+    const filterButtons = document.querySelectorAll(".element-filter");
+    let activeCategory = "all";
+
+    const updateElementList = () => {
       const query = elementSearch.value.trim().toLocaleLowerCase("kk");
       let matches = 0;
       allElements.forEach((element) => {
-        const found = !query || [element.dataset.name, element.dataset.symbol, element.dataset.number]
+        const matchesSearch = !query || [element.dataset.name, element.dataset.symbol, element.dataset.number]
           .some((value) => value.toLocaleLowerCase("kk").includes(query));
+        const matchesCategory = activeCategory === "all" || element.dataset.category === activeCategory;
+        const found = matchesSearch && matchesCategory;
         element.hidden = !found;
         if (found) matches++;
       });
       searchHint.textContent = query
         ? (matches ? `${matches} элемент табылды. Элементті басып, мәліметін көріңіз.` : "Сәйкес элемент табылмады. Атауын немесе таңбасын тексеріңіз.")
-        : "118 элементтің бірін таңдап, қасиеттерін көріңіз.";
+        : (activeCategory === "all"
+          ? "118 элементтің бірін таңдап, қасиеттерін көріңіз."
+          : `${matches} элемент көрсетіліп тұр: ${activeCategory}.`);
+    };
+
+    elementSearch.addEventListener("input", () => {
+      updateElementList();
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+        updateElementList();
+      });
     });
   }
 
@@ -166,18 +185,19 @@ if (periodicTable) {
   if (addToMixerButton && mixerSymbols) {
     const mixerElements = [];
     const recipes = [
+      { symbols: ["H","H","H","H","O","O"], formula: "2H₂ + O₂", name: "Жарылғыш реакция", info: "Виртуалды тәжірибе: сутек пен оттегінің қоспасы жарық, діріл және булануды бейнелейді.", color: "#ffb84d", effect: "explosion" },
       { symbols: ["H","H","O"], formula: "H₂O", name: "Су", info: "Сутегі мен оттегі бірігіп, суды түзеді.", color: "#55c7f3" },
-      { symbols: ["H","H","H","H","C"], formula: "CH₄", name: "Метан", info: "Бір көміртек және төрт сутегі атомы метан молекуласын құрайды.", color: "#75dbc7" },
+      { symbols: ["H","H","H","H","C"], formula: "CH₄", name: "Метан", info: "Бір көміртек және төрт сутегі атомы метан молекуласын құрайды.", color: "#75dbc7", effect: "flame" },
       { symbols: ["H","H","Cl","Cl"], formula: "H₂Cl₂", name: "Тұз қышқылы молекулалық қоспа", info: "Сутегі мен хлор атомдары химиялық реакцияға ұшырауы мүмкін.", color: "#b4c5e8" },
       { symbols: ["H","Cl"], formula: "HCl", name: "Тұз қышқылы", info: "Сутегі мен хлордың қосылысынан тұз қышқылы түзіледі.", color: "#79d8b4" },
       { symbols: ["Na","Cl"], formula: "NaCl", name: "Ас тұзы", info: "Натрий мен хлор натрий хлоридін — ас тұзын түзеді.", color: "#cfd8ef" },
       { symbols: ["Na","H","O"], formula: "NaOH", name: "Натрий гидроксиді", info: "Натрий, сутегі және оттегі натрий гидроксидін түзеді.", color: "#70dcb9" },
-      { symbols: ["C","O","O"], formula: "CO₂", name: "Көмірқышқыл газ", info: "Көміртек және оттегі көмірқышқыл газын түзеді.", color: "#bac8dc" },
-      { symbols: ["S","O","O"], formula: "SO₂", name: "Күкірт диоксиді", info: "Күкірт және оттегі күкірт диоксидін түзеді.", color: "#efd08a" },
+      { symbols: ["C","O","O"], formula: "CO₂", name: "Көмірқышқыл газ", info: "Көміртек және оттегі көмірқышқыл газын түзеді.", color: "#bac8dc", effect: "gas" },
+      { symbols: ["S","O","O"], formula: "SO₂", name: "Күкірт диоксиді", info: "Күкірт және оттегі күкірт диоксидін түзеді.", color: "#efd08a", effect: "smoke" },
       { symbols: ["Mg","O"], formula: "MgO", name: "Магний оксиді", info: "Магний оттегімен қоса отырып, ақ ұнтақ — магний оксидін түзеді.", color: "#e6edf7" },
       { symbols: ["Ca","O"], formula: "CaO", name: "Өртем тұз", info: "Кальций мен оттегі кальций оксидін түзеді.", color: "#ece4b9" },
-      { symbols: ["Cu","O"], formula: "CuO", name: "Мыс(II) оксиді", info: "Мыс оттегімен реакцияға түсіп, қара мыс оксидін түзеді.", color: "#5a5e69" },
-      { symbols: ["Fe","Fe","O","O","O"], formula: "Fe₂O₃", name: "Темір(III) оксиді", info: "Темір мен оттегіден темір оксиді түзіледі.", color: "#ca8a64" },
+      { symbols: ["Cu","O"], formula: "CuO", name: "Мыс(II) оксиді", info: "Мыс оттегімен реакцияға түсіп, қара мыс оксидін түзеді.", color: "#5a5e69", effect: "glow" },
+      { symbols: ["Fe","Fe","O","O","O"], formula: "Fe₂O₃", name: "Темір(III) оксиді", info: "Темір мен оттегіден темір оксиді түзіледі.", color: "#ca8a64", effect: "precipitate" },
       { symbols: ["Na","Na","O"], formula: "Na₂O", name: "Натрий оксиді", info: "Натрий мен оттегі натрий оксидін түзеді.", color: "#b5b9d2" },
       { symbols: ["K","Cl"], formula: "KCl", name: "Калий хлориді", info: "Калий мен хлор калий хлоридін — тұздық қоспаны түзеді.", color: "#f0b2b6" },
       { symbols: ["N","H","H","H"], formula: "NH₃", name: "Аммиак", info: "Азот және сутегі аммиак молекуласын түзеді.", color: "#69b8ce" },
@@ -208,11 +228,12 @@ if (periodicTable) {
 
       const recipe = recipes.find((item) => recipeKey(item.symbols) === countsKey(mixerElements.map((item) => item.symbol)));
       mixerFlask.classList.toggle("active", mixerElements.length > 0);
-      mixerFlask.classList.remove("react");
+      mixerFlask.classList.remove("react", "effect-explosion", "effect-flame", "effect-gas", "effect-smoke", "effect-glow", "effect-precipitate");
       void mixerFlask.offsetWidth;
 
       if (recipe) {
         mixerFlask.classList.add("react", "active");
+        if (recipe.effect) mixerFlask.classList.add(`effect-${recipe.effect}`);
         mixerFlask.style.setProperty("--liquid", recipe.color);
         mixerFlask.parentElement.style.setProperty("--mixer-glow", `${recipe.color}55`);
         mixerResultLabel.textContent = "Жаңа зат түзіледі";
@@ -257,17 +278,112 @@ if (periodicTable) {
   }
 }
 
+const moleculeCanvas = document.querySelector("#molecule-canvas");
+if (moleculeCanvas) {
+  const moleculeReset = document.querySelector("#molecule-reset");
+  const moleculeResult = document.querySelector("#molecule-result");
+  const moleculeAtoms = [];
+  const moleculeColors = { H: "#7585b8", O: "#eb7182", C: "#353b52", N: "#55a9cf", Na: "#9d78d2", Cl: "#58bda5" };
+
+  const moleculeKey = (atoms) => {
+    const counts = {};
+    atoms.forEach((symbol) => counts[symbol] = (counts[symbol] || 0) + 1);
+    const order = ["C", "H", "N", "O", "Na", "Cl"];
+    return order
+      .filter((symbol) => counts[symbol])
+      .map((symbol) => `${symbol}${counts[symbol] > 1 ? counts[symbol] : ""}`)
+      .join("");
+  };
+
+  const moleculeData = {
+    H2O: { name: "Су", formula: "H₂O", info: "Екі сутегі және бір оттегі атомы суды құрайды." },
+    CO2: { name: "Көмірқышқыл газ", formula: "CO₂", info: "Бір көміртек және екі оттегі атомы көмірқышқыл газын құрайды." },
+    CH4: { name: "Метан", formula: "CH₄", info: "Бір көміртек және төрт сутегі атомы метан молекуласын құрайды." },
+    NaCl: { name: "Ас тұзы", formula: "NaCl", info: "Натрий мен хлор атомдары натрий хлоридін құрайды." },
+    NH3: { name: "Аммиак", formula: "NH₃", info: "Бір азот және үш сутегі атомы аммиак молекуласын құрайды." },
+    O2: { name: "Оттегі молекуласы", formula: "O₂", info: "Екі оттегі атомы бір молекуланы құрайды." },
+    H2: { name: "Сутегі молекуласы", formula: "H₂", info: "Екі сутегі атомы сутегі молекуласын құрайды." }
+  };
+
+  const renderMolecule = () => {
+    moleculeCanvas.querySelectorAll(".canvas-atom").forEach((atom) => atom.remove());
+    moleculeCanvas.querySelector(".molecule-placeholder")?.remove();
+
+    moleculeAtoms.forEach((symbol) => {
+      const atom = document.createElement("span");
+      atom.className = "canvas-atom";
+      atom.textContent = symbol;
+      atom.style.background = moleculeColors[symbol];
+      moleculeCanvas.append(atom);
+    });
+
+    if (!moleculeAtoms.length) {
+      const placeholder = document.createElement("span");
+      placeholder.className = "molecule-placeholder";
+      placeholder.textContent = "Атомдарды мына жерге сүйреңіз";
+      moleculeCanvas.append(placeholder);
+      moleculeResult.querySelector("strong").textContent = "Әлі молекула жоқ";
+      moleculeResult.querySelector("p").textContent = "Атомдарды дұрыс ретпен қосып, молекула табыңыз.";
+      return;
+    }
+
+    const key = moleculeKey(moleculeAtoms);
+    const found = moleculeData[key];
+    if (found) {
+      moleculeResult.querySelector("span").textContent = "Молекула табылды";
+      moleculeResult.querySelector("strong").textContent = `${found.name} · ${found.formula}`;
+      moleculeResult.querySelector("p").textContent = found.info;
+    } else {
+      moleculeResult.querySelector("span").textContent = "Модель құрастырылды";
+      moleculeResult.querySelector("strong").textContent = `${moleculeAtoms.length} атом қосылды`;
+      moleculeResult.querySelector("p").textContent = "Бұл қоспа белгіленген молекулаға сәйкес келмейді. Тізімді өзгертіп көріңіз.";
+    }
+  };
+
+  document.querySelectorAll(".atom-token").forEach((token) => {
+    token.addEventListener("dragstart", (event) => event.dataTransfer.setData("text/plain", token.dataset.symbol));
+    token.addEventListener("click", () => {
+      if (moleculeAtoms.length < 12) {
+        moleculeAtoms.push(token.dataset.symbol);
+        renderMolecule();
+      }
+    });
+  });
+  moleculeCanvas.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    moleculeCanvas.classList.add("drag-over");
+  });
+  moleculeCanvas.addEventListener("dragleave", () => moleculeCanvas.classList.remove("drag-over"));
+  moleculeCanvas.addEventListener("drop", (event) => {
+    event.preventDefault();
+    moleculeCanvas.classList.remove("drag-over");
+    const symbol = event.dataTransfer.getData("text/plain");
+    if (moleculeColors[symbol] && moleculeAtoms.length < 12) {
+      moleculeAtoms.push(symbol);
+      renderMolecule();
+    }
+  });
+  moleculeReset?.addEventListener("click", () => {
+    moleculeAtoms.length = 0;
+    renderMolecule();
+  });
+}
+
 const quizGame = document.querySelector("#quiz-game");
 if (quizGame) {
   const questions = [
-    { question: "Судың химиялық формуласы қандай?", answers: ["CO₂", "H₂O", "NaCl"], correct: "H₂O", explain: "Су молекуласы екі сутегі және бір оттегі атомынан тұрады." },
-    { question: "Химиялық элементтің реттік нөмірі нені көрсетеді?", answers: ["Нейтрон санын", "Протон санын", "Молекула санын"], correct: "Протон санын", explain: "Реттік нөмір атом ядросындағы протон санымен тең." },
-    { question: "Қышқыл ортада көк лакмус қандай түске өзгереді?", answers: ["Қызылға", "Жасылға", "Өзгермейді"], correct: "Қызылға", explain: "Көк лакмус қышқыл ортада қызыл түске айналады." },
-    { question: "Ас тұзының формуласы қайсы?", answers: ["HCl", "NaOH", "NaCl"], correct: "NaCl", explain: "Ас тұзы натрий мен хлор атомдарынан құралған." },
-    { question: "Бөлме температурасында сұйық күйде болатын металл?", answers: ["Темір", "Сынап", "Мыс"], correct: "Сынап", explain: "Сынап қалыпты бөлме температурасында сұйық күйде болады." },
-    { question: "Көмірқышқыл газының формуласы қандай?", answers: ["CO₂", "O₂", "H₂"], correct: "CO₂", explain: "Көмірқышқыл газы бір көміртек және екі оттегі атомынан тұрады." },
-    { question: "Химиялық реакция кезінде не түзіледі?", answers: ["Жаңа заттар", "Тек жаңа пішін", "Тек жаңа көлем"], correct: "Жаңа заттар", explain: "Реакцияда атомдар қайта топтасып, қасиеттері басқа заттар пайда болады." },
-    { question: "Асыл газдар периодтық кестенің қай тобында орналасқан?", answers: ["1-топта", "18-топта", "2-топта"], correct: "18-топта", explain: "Гелий, неон және аргон сияқты асыл газдар 18-топқа жатады." }
+    { difficulty: "easy", question: "Судың химиялық формуласы қандай?", answers: ["CO₂", "H₂O", "NaCl"], correct: "H₂O", explain: "Су молекуласы екі сутегі және бір оттегі атомынан тұрады." },
+    { difficulty: "easy", question: "Ас тұзының формуласы қайсы?", answers: ["HCl", "NaOH", "NaCl"], correct: "NaCl", explain: "Ас тұзы натрий мен хлор атомдарынан құралған." },
+    { difficulty: "easy", question: "Көмірқышқыл газының формуласы қандай?", answers: ["CO₂", "O₂", "H₂"], correct: "CO₂", explain: "Көмірқышқыл газы бір көміртек және екі оттегі атомынан тұрады." },
+    { difficulty: "easy", question: "Қай газ оттегіні ауамен араластырғанда адамдар тыныс алады?", answers: ["Азот", "Оттегі", "Гелий"], correct: "Оттегі", explain: "Оттегі тыныс алу және тотығу реакциялары үшін қажет." },
+    { difficulty: "medium", question: "Химиялық элементтің реттік нөмірі нені көрсетеді?", answers: ["Нейтрон санын", "Протон санын", "Молекула санын"], correct: "Протон санын", explain: "Реттік нөмір атом ядросындағы протон санымен тең." },
+    { difficulty: "medium", question: "Қышқыл ортада көк лакмус қандай түске өзгереді?", answers: ["Қызылға", "Жасылға", "Өзгермейді"], correct: "Қызылға", explain: "Көк лакмус қышқыл ортада қызыл түске айналады." },
+    { difficulty: "medium", question: "Химиялық реакция кезінде не түзіледі?", answers: ["Жаңа заттар", "Тек жаңа пішін", "Тек жаңа көлем"], correct: "Жаңа заттар", explain: "Реакцияда атомдар қайта топтасып, қасиеттері басқа заттар пайда болады." },
+    { difficulty: "medium", question: "Асыл газдар периодтық кестенің қай тобында орналасқан?", answers: ["1-топта", "18-топта", "2-топта"], correct: "18-топта", explain: "Гелий, неон және аргон сияқты асыл газдар 18-топқа жатады." },
+    { difficulty: "hard", question: "Бөлме температурасында сұйық күйде болатын металл?", answers: ["Темір", "Сынап", "Мыс"], correct: "Сынап", explain: "Сынап қалыпты бөлме температурасында сұйық күйде болады." },
+    { difficulty: "hard", question: "Нейтралдану реакциясының негізгі өнімі қандай болады?", answers: ["Тек газ", "Тұз және су", "Тек металл"], correct: "Тұз және су", explain: "Қышқыл мен негіз реакциясында әдетте тұз және су түзіледі." },
+    { difficulty: "hard", question: "Атомның сыртқы қабатындағы электрондар не деп аталады?", answers: ["Валенттік электрондар", "Жартылай өткізгіштер", "Изотоптар"], correct: "Валенттік электрондар", explain: "Валенттік электрондар химиялық байланысқа қатысуға мүмкіндік береді." },
+    { difficulty: "hard", question: "Изотоптардың айырмашылығы неде?", answers: ["Протон санында", "Нейтрон санында", "Электрон зарядында"], correct: "Нейтрон санында", explain: "Изотоптар бір элементтің әртүрлі нейтрон саны бар нұсқалары." }
   ];
   const scoreLabel = document.querySelector("#score");
   const bestLabel = document.querySelector("#best-score");
@@ -283,18 +399,81 @@ if (quizGame) {
   let correctCount = 0;
   let streak = 0;
   let locked = false;
+  let activeDifficulty = "easy";
+  let timerEnabled = true;
+  let timeLeft = 30;
+  let timerInterval = null;
   let best = Number(localStorage.getItem("chemistry-quiz-best") || 0);
   bestLabel.textContent = best;
 
+  document.querySelectorAll(".difficulty-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      activeDifficulty = button.dataset.difficulty;
+      document.querySelectorAll(".difficulty-button").forEach((item) => item.classList.toggle("active", item === button));
+      startQuiz();
+    });
+  });
+
+  const timerLabel = document.querySelector("#quiz-timer");
+  const timerToggle = document.querySelector("#quiz-timer-toggle");
+  const stopTimer = () => {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+  };
+  const startTimer = () => {
+    stopTimer();
+    if (!timerEnabled) {
+      timerLabel.textContent = "Өшірулі";
+      timerLabel.classList.remove("warning");
+      return;
+    }
+    timeLeft = 30;
+    timerLabel.textContent = "0:30";
+    timerLabel.classList.remove("warning");
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerLabel.textContent = `0:${String(timeLeft).padStart(2, "0")}`;
+      timerLabel.classList.toggle("warning", timeLeft <= 10);
+      if (timeLeft <= 0) {
+        stopTimer();
+        if (!locked) {
+          locked = true;
+          streak = 0;
+          streakLabel.textContent = "Қатарынан: 0";
+          quizGame.querySelectorAll(".quiz-choice").forEach((button) => {
+            button.disabled = true;
+            if (button.lastElementChild.textContent === order[current].correct) button.classList.add("correct");
+          });
+          quizGame.closest(".quiz-card").classList.remove("answer-wrong");
+          quizGame.closest(".quiz-card").classList.add("answer-wrong");
+          resultLabel.textContent = `Уақыт бітті. Дұрыс жауап: ${order[current].correct}.`;
+          resultLabel.className = "quiz-result is-incorrect";
+          nextButton.textContent = current === order.length - 1 ? "Нәтижені көру ✨" : "Келесі сұрақ →";
+          nextButton.hidden = false;
+        }
+      }
+    }, 1000);
+  };
+
+  timerToggle?.addEventListener("click", () => {
+    timerEnabled = !timerEnabled;
+    timerToggle.textContent = timerEnabled ? "Өшіру" : "Қосу";
+    timerToggle.setAttribute("aria-pressed", String(timerEnabled));
+    if (timerEnabled) startTimer();
+    else { stopTimer(); timerLabel.textContent = "Өшірулі"; timerLabel.classList.remove("warning"); }
+  });
+
   const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
   const startQuiz = () => {
-    order = shuffle(questions);
+    order = shuffle(questions.filter((item) => item.difficulty === activeDifficulty));
+    progressLabel.textContent = `${order.length} сұрақ`;
     current = 0;
     score = 0;
     correctCount = 0;
     streak = 0;
     scoreLabel.textContent = "0";
     streakLabel.textContent = "Қатарынан: 0";
+    stopTimer();
     nextButton.hidden = true;
     resultLabel.textContent = "Дұрыс жауапқа 10 ұпай, ал қатарынан дұрыс жауаптарға бонустық ұпай беріледі.";
     renderQuestion();
@@ -328,11 +507,16 @@ if (quizGame) {
     resultLabel.textContent = "Жауаптардың бірін таңда.";
     resultLabel.className = "quiz-result";
     nextButton.hidden = true;
+    startTimer();
   };
 
   const selectAnswer = (selected, answer, item) => {
     if (locked) return;
     locked = true;
+    stopTimer();
+    const quizCard = quizGame.closest(".quiz-card");
+    quizCard.classList.remove("answer-correct", "answer-wrong");
+    void quizCard.offsetWidth;
     quizGame.querySelectorAll(".quiz-choice").forEach((button) => {
       button.disabled = true;
       if (button.lastElementChild.textContent === item.correct) button.classList.add("correct");
@@ -346,18 +530,21 @@ if (quizGame) {
       streakLabel.textContent = `Қатарынан: ${streak}${bonus ? " · +5 бонус!" : ""}`;
       resultLabel.textContent = `Дұрыс! ${item.explain}`;
       resultLabel.classList.add("is-correct");
+      quizCard.classList.add("answer-correct");
     } else {
       streak = 0;
       streakLabel.textContent = "Қатарынан: 0";
       selected.classList.add("incorrect");
       resultLabel.textContent = `Бұл жолы дұрыс болмады. ${item.explain}`;
       resultLabel.classList.add("is-incorrect");
+      quizCard.classList.add("answer-wrong");
     }
     nextButton.textContent = current === order.length - 1 ? "Нәтижені көру ✨" : "Келесі сұрақ →";
     nextButton.hidden = false;
   };
 
   const showResults = () => {
+    stopTimer();
     progressBar.style.width = "100%";
     stepLabel.textContent = "Викторина аяқталды";
     progressLabel.textContent = `${order.length} / ${order.length}`;
@@ -391,6 +578,201 @@ if (quizGame) {
   startQuiz();
 }
 
+const simulatorRun = document.querySelector("#simulator-run");
+if (simulatorRun) {
+  const substanceA = document.querySelector("#reaction-substance-a");
+  const substanceB = document.querySelector("#reaction-substance-b");
+  const indicator = document.querySelector("#reaction-indicator");
+  const stage = document.querySelector("#reaction-stage");
+  const beakerASymbol = document.querySelector("#beaker-a-symbol");
+  const beakerBSymbol = document.querySelector("#beaker-b-symbol");
+  const resultSymbol = document.querySelector("#reaction-result-symbol");
+  const outputLabel = document.querySelector("#reaction-output-label");
+  const outputName = document.querySelector("#reaction-output-name");
+  const outputInfo = document.querySelector("#reaction-output-info");
+  const resetButton = document.querySelector("#simulator-reset");
+
+  const substances = {
+    HCl: "HCl", NaOH: "NaOH", NaHCO3: "NaHCO₃", CH3COOH: "CH₃COOH",
+    H2: "H₂", O2: "O₂", CuSO4: "CuSO₄", Fe: "Fe"
+  };
+  const reactions = [
+    { pair: ["HCl", "NaOH"], name: "Нейтралдану реакциясы", equation: "HCl + NaOH → NaCl + H₂O", result: "NaCl + H₂O", info: "Қышқыл мен негіз әрекеттесіп, ас тұзы мен су түзіледі.", color: "#79d8c4" },
+    { pair: ["NaHCO3", "CH3COOH"], name: "Көмірқышқыл газ бөлінуі", equation: "NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑", result: "CO₂↑", info: "Сода мен сірке қышқылы әрекеттесіп, көпіршік шығарады.", color: "#dce6f7" },
+    { pair: ["H2", "O2"], name: "Сутектің жануы", equation: "2H₂ + O₂ → 2H₂O", result: "H₂O", info: "Сутегі мен оттегі реакциясында су түзіледі.", color: "#63c8ef" },
+    { pair: ["CuSO4", "Fe"], name: "Қорытпалы алмасу реакциясы", equation: "Fe + CuSO₄ → FeSO₄ + Cu↓", result: "Cu↓", info: "Темір мыстан белсенді әрі мыс сульфат ерітіндісінен мыс ығыстырады.", color: "#c9895c" },
+    { pair: ["HCl", "NaHCO3"], name: "Тұз мен газ түзілу реакциясы", equation: "NaHCO₃ + HCl → NaCl + H₂O + CO₂↑", result: "CO₂↑", info: "Ас содасы мен қышқыл әрекеттесіп, көмірқышқыл газын бөледі.", color: "#c5d9eb" }
+  ];
+  const pairKey = (a, b) => [a, b].sort().join("|");
+
+  const resetSimulator = () => {
+    stage.classList.remove("react");
+    beakerASymbol.textContent = "A";
+    beakerBSymbol.textContent = "B";
+    resultSymbol.textContent = "?";
+    outputLabel.textContent = "Қоспа таңдаңыз";
+    outputName.textContent = "Реакция әлі басталмаған";
+    outputInfo.textContent = "Екі затты таңдап, реакцияны бастаңыз.";
+  };
+
+  simulatorRun.addEventListener("click", () => {
+    const a = substanceA.value;
+    const b = substanceB.value;
+    if (!a || !b) {
+      outputLabel.textContent = "Таңдау қажет";
+      outputName.textContent = "Екі затты да таңдаңыз";
+      outputInfo.textContent = "Реакцияны көру үшін бірінші және екінші заттарды таңдаңыз.";
+      return;
+    }
+    if (a === b) {
+      beakerASymbol.textContent = substances[a];
+      beakerBSymbol.textContent = substances[b];
+      resultSymbol.textContent = substances[a];
+      outputLabel.textContent = "Реакция байқалмады";
+      outputName.textContent = "Бірдей заттар";
+      outputInfo.textContent = "Екі бірдей заттың араласуы жаңа затты міндетті түрде тудырмайды.";
+      stage.classList.remove("react");
+      void stage.offsetWidth;
+      stage.classList.add("react");
+      return;
+    }
+
+    beakerASymbol.textContent = substances[a];
+    beakerBSymbol.textContent = substances[b];
+    const reaction = reactions.find((item) => pairKey(item.pair[0], item.pair[1]) === pairKey(a, b));
+    stage.classList.remove("react");
+    void stage.offsetWidth;
+    stage.classList.add("react");
+
+    if (reaction) {
+      resultSymbol.textContent = reaction.result;
+      outputLabel.textContent = "Реакция орын алды";
+      outputName.textContent = `${reaction.name} · ${reaction.equation}`;
+      const acidBase = pairKey(a, b) === pairKey("HCl", "NaOH") ? "neutral"
+        : [a, b].some((value) => ["HCl", "CH3COOH", "CuSO4"].includes(value)) ? "acid"
+        : [a, b].some((value) => ["NaOH", "NaHCO3"].includes(value)) ? "base"
+        : "neutral";
+      const indicatorColors = {
+        cabbage: { acid: "#ef8e9c", base: "#69b9a5", neutral: "#9d78d2" },
+        blue: { acid: "#ef7182", base: "#55a9cf", neutral: "#55a9cf" },
+        red: { acid: "#ef7182", base: "#55a9cf", neutral: "#ef7182" }
+      };
+      const indicatorName = indicator?.value || "cabbage";
+      const color = indicatorColors[indicatorName][acidBase];
+      const indicatorText = indicatorName === "cabbage"
+        ? (acidBase === "acid" ? "қызғылт-күлгін" : acidBase === "base" ? "көкшіл-жасыл" : "күлгін")
+        : (acidBase === "acid" ? "қызыл" : acidBase === "base" ? "көк" : "лакмусқа қарай тұрақты");
+      document.querySelector("#reaction-result-orb").style.background =
+        `radial-gradient(circle at 35% 28%, rgba(255,255,255,.28), ${color} 70%, rgba(30,45,74,.2))`;
+      outputInfo.textContent = `${reaction.info} Индикатор түсі: ${indicatorText}.`;
+      stage.style.setProperty("--reaction-color", reaction.color);
+    } else {
+      resultSymbol.textContent = "—";
+      outputLabel.textContent = "Әсер жоқ";
+      outputName.textContent = "Белгіленген реакция табылмады";
+      outputInfo.textContent = "Бұл виртуалды симуляторда бұл қосылыстың реакциясы қарастырылмаған.";
+    }
+  });
+
+  resetButton?.addEventListener("click", () => {
+    substanceA.value = "";
+    substanceB.value = "";
+    resetSimulator();
+  });
+  substanceA.addEventListener("change", () => { beakerASymbol.textContent = substanceA.value ? substances[substanceA.value] : "A"; });
+  substanceB.addEventListener("change", () => { beakerBSymbol.textContent = substanceB.value ? substances[substanceB.value] : "B"; });
+}
+
+const safetyCheckButton = document.querySelector("#safety-check-button");
+if (safetyCheckButton) {
+  const safetyRules = document.querySelectorAll(".safety-rule");
+  const safetyResult = document.querySelector("#safety-check-result");
+  const mistakeAction = document.querySelector("#mistake-action");
+  const mistakeCheckButton = document.querySelector("#mistake-check-button");
+  const mistakeResult = document.querySelector("#mistake-result");
+
+  safetyCheckButton.addEventListener("click", () => {
+    const checkedCount = [...safetyRules].filter((rule) => rule.checked).length;
+    safetyResult.className = "safety-check-result";
+    if (checkedCount === safetyRules.length) {
+      safetyResult.textContent = "Тәжірибеге дайынсыз! Барлық негізгі қауіпсіздік ережелері белгіленді.";
+      safetyResult.classList.add("safe");
+    } else {
+      safetyResult.textContent = `Әлі ${safetyRules.length - checkedCount} ереже тексерілмеген. Тәжірибені бастамас бұрын бәрін орындаңыз.`;
+      safetyResult.classList.add("warning");
+    }
+  });
+
+  const mistakeAdvice = {
+    taste: "Тыйым салынады: химикаттарды татып көруге болмайды. Заттың әсері үшін мұғалімге немесе ересек адамға хабарласыңыз.",
+    smell: "Тікелей иіскемеңіз. Қажет болса, қолыңызбен сыртқа жағынан жеңіл ауа үрлеу әдісін пайдаланыңыз.",
+    mix: "Белгісіз заттарды араластырмаңыз. Ересек адамның рұқсаты мен нұсқауысыз реакция бастамаңыз.",
+    closed: "Қатты газ түзетін реакцияларды жабық ыдысқа салуға болмайды — ыдыс жарылуы мүмкін.",
+    glasses: "Көзді химикаттан қорғау үшін арнайы көзілдірік киіңіз.",
+    safe: "Дұрыс әрекет: зертхана ережелері сақталса, тәжірибе қауіпсіз әрі бақыланатын болады."
+  };
+
+  mistakeCheckButton.addEventListener("click", () => {
+    const action = mistakeAction.value;
+    mistakeResult.className = "mistake-result";
+    if (!action) {
+      mistakeResult.textContent = "Алдымен тексергіңіз келетін әрекетті таңдаңыз.";
+      return;
+    }
+    mistakeResult.textContent = mistakeAdvice[action];
+    mistakeResult.classList.add(action === "safe" ? "safe" : "danger");
+  });
+}
+
+const virtualNext = document.querySelector("#virtual-next");
+if (virtualNext) {
+  const virtualSteps = [
+    { title: "Әзірлік", text: "Ашық мөлдір стақанды, ас содасы және ас сірке суын дайындаңыз.", className: "", label: "Ыдыс" },
+    { title: "Соданы салыңыз", text: "Стақанға жарты шай қасық ас содасын салыңыз.", className: "soda", label: "NaHCO₃" },
+    { title: "Сірке суын қосыңыз", text: "Ересек адамның бақылауымен ас сірке суын аз-аздан құйыңыз.", className: "vinegar", label: "CH₃COOH" },
+    { title: "Көпіршіктерді бақылаңыз", text: "Сірке суы мен соданың әрекеттесуін бақылаңыз. Көпіршіктер көмірқышқыл газын көрсетеді.", className: "bubbles", label: "CO₂↑" },
+    { title: "Қорытынды", text: "Көмірқышқыл газының бөлінуі байқалды. Қоспаны ішпеңіз және жабық ыдысқа құймаңыз.", className: "bubbles", label: "Реакция" }
+  ];
+  let virtualStep = 0;
+  const virtualBack = document.querySelector("#virtual-back");
+  const virtualIllustration = document.querySelector("#virtual-illustration");
+  const virtualBeakerLabel = document.querySelector("#virtual-beaker-label");
+  const virtualStepNumber = document.querySelector("#virtual-step-number");
+  const virtualStepTitle = document.querySelector("#virtual-step-title");
+  const virtualStepText = document.querySelector("#virtual-step-text");
+  const virtualProgress = document.querySelector("#virtual-progress");
+  const virtualProgressBar = document.querySelector("#virtual-progress-bar");
+
+  const renderVirtualStep = () => {
+    const step = virtualSteps[virtualStep];
+    virtualStepNumber.textContent = `${virtualStep + 1}-қадам`;
+    virtualStepTitle.textContent = step.title;
+    virtualStepText.textContent = step.text;
+    virtualBeakerLabel.textContent = step.label;
+    virtualIllustration.className = "virtual-illustration";
+    if (step.className) virtualIllustration.classList.add(step.className);
+    virtualProgress.textContent = `${virtualStep + 1} / ${virtualSteps.length}`;
+    virtualProgressBar.style.width = `${((virtualStep + 1) / virtualSteps.length) * 100}%`;
+    virtualBack.disabled = virtualStep === 0;
+    virtualNext.innerHTML = virtualStep === virtualSteps.length - 1
+      ? "Қайта бастау ↻"
+      : 'Келесі қадам <span>→</span>';
+  };
+
+  virtualNext.addEventListener("click", () => {
+    if (virtualStep === virtualSteps.length - 1) virtualStep = 0;
+    else virtualStep++;
+    renderVirtualStep();
+  });
+  virtualBack.addEventListener("click", () => {
+    if (virtualStep > 0) {
+      virtualStep--;
+      renderVirtualStep();
+    }
+  });
+  renderVirtualStep();
+}
+
 const contactForm = document.querySelector("#contact-form");
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
@@ -398,5 +780,87 @@ if (contactForm) {
     document.querySelector("#contact-result").textContent =
       "Бұл — демонстрациялық форма. Хабарлама серверге жіберілмейді.";
     contactForm.reset();
+  });
+}
+
+const phSlider = document.querySelector("#ph-slider");
+if (phSlider) {
+  const phCard = document.querySelector(".ph-card");
+  const phValue = document.querySelector("#ph-value");
+  const phStatus = document.querySelector("#ph-status");
+  const phVialLabel = document.querySelector("#ph-vial-label");
+  const phStops = [[0, 0], [2, 22], [4, 50], [6, 96], [7, 132], [8, 164], [10, 205], [12, 238], [14, 270]];
+
+  const hueForPH = (value) => {
+    const upperIndex = phStops.findIndex(([point]) => point >= value);
+    if (upperIndex <= 0) return phStops[0][1];
+    const [lowerValue, lowerHue] = phStops[upperIndex - 1];
+    const [upperValue, upperHue] = phStops[upperIndex];
+    const amount = (value - lowerValue) / (upperValue - lowerValue);
+    return Math.round(lowerHue + (upperHue - lowerHue) * amount);
+  };
+
+  const updatePH = () => {
+    const value = Number(phSlider.value);
+    const color = `hsl(${hueForPH(value)} 68% 48%)`;
+    const label = value < 7 ? "Қышқыл орта" : value > 7 ? "Сілтілі орта" : "Бейтарап орта";
+    phCard.style.setProperty("--ph-color", color);
+    phValue.textContent = `pH ${value}`;
+    phVialLabel.textContent = `pH ${value}`;
+    phStatus.textContent = `${label} · pH ${value}`;
+  };
+
+  phSlider.addEventListener("input", updatePH);
+  updatePH();
+}
+
+const chemistryVideo = document.querySelector("#chemistry-ai-video");
+if (chemistryVideo) {
+  const videoFrame = chemistryVideo.closest(".video-frame");
+  const posterFallback = document.querySelector("#video-poster-fallback");
+  const videoReplayButton = document.querySelector("#video-replay-button");
+  let videoAnimationTimer;
+
+  const showVideoFallback = () => {
+    videoFrame.classList.add("is-fallback");
+    posterFallback.hidden = false;
+    videoReplayButton.hidden = false;
+  };
+
+  chemistryVideo.addEventListener("error", showVideoFallback);
+  if (chemistryVideo.error || chemistryVideo.networkState === 3) showVideoFallback();
+  chemistryVideo.addEventListener("loadedmetadata", () => {
+    videoFrame.classList.remove("is-fallback");
+    posterFallback.hidden = true;
+    videoReplayButton.hidden = true;
+  });
+  videoReplayButton.addEventListener("click", () => {
+    window.clearTimeout(videoAnimationTimer);
+    videoFrame.classList.remove("is-playing");
+    void videoFrame.offsetWidth;
+    videoFrame.classList.add("is-playing");
+    videoReplayButton.textContent = "Қайта ойнату";
+    videoAnimationTimer = window.setTimeout(() => {
+      videoFrame.classList.remove("is-playing");
+      videoReplayButton.textContent = "Анимацияны бастау";
+    }, 5000);
+  });
+}
+
+const revealTargets = document.querySelectorAll(".hero-copy, .hero-visual, .element-of-day, .feature-card, .ph-card, .video-card, .stats > div");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal-on-scroll");
+    element.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
+    revealObserver.observe(element);
   });
 }

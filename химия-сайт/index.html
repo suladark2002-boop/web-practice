@@ -21,6 +21,8 @@
         <a href="theory.html">Теория</a>
         <a href="experiments.html">Тәжірибелер</a>
         <a href="interactive.html">Интерактив</a>
+        <a href="#ph-lab">Мини-зертхана</a>
+        <a href="#ai-video">AI видео</a>
 
       </div>
     </nav>
@@ -56,6 +58,64 @@
           <button class="btn discovery-button" id="discover-element" type="button">Элементті аш <span aria-hidden="true">✦</span></button>
         </div>
         <div class="element-reveal" id="element-reveal" aria-live="polite"><span class="reveal-number">—</span><strong>?</strong><span>БҮГІНГІ ЭЛЕМЕНТ</span></div>
+      </div>
+    </section>
+    <section class="section ph-section" id="ph-lab" aria-labelledby="ph-title">
+      <div class="container ph-card">
+        <div class="ph-copy">
+          <p class="eyebrow">МИНИ-ЗЕРТХАНА · ИНДИКАТОР</p>
+          <h2 id="ph-title">pH түсін өзгертіп көріңіз</h2>
+          <p>Жүгірткіні жылжытыңыз: индикатор қышқыл, бейтарап және сілтілі ортаны әр түспен көрсетеді.</p>
+          <label class="ph-control-label" for="ph-slider">
+            <span>Ерітінді ортасы</span>
+            <output id="ph-value" for="ph-slider">pH 7</output>
+          </label>
+          <input id="ph-slider" class="ph-slider" type="range" min="0" max="14" step="1" value="7" aria-describedby="ph-range-help">
+          <div class="ph-range-labels" aria-hidden="true"><span>Қышқыл</span><span>Бейтарап</span><span>Сілтілі</span></div>
+          <p class="ph-status" id="ph-status" role="status" aria-live="polite">Бейтарап орта · pH 7</p>
+          <p class="ph-note" id="ph-range-help">Бұл — индикатор түсін көрсететін оқу моделі, нақты зертхана өлшемі емес.</p>
+        </div>
+        <div class="ph-visual" id="ph-visual" aria-hidden="true">
+          <div class="ph-orbit ph-orbit-one"><i></i></div>
+          <div class="ph-orbit ph-orbit-two"><i></i></div>
+          <div class="ph-vial">
+            <div class="ph-vial-neck"></div>
+            <div class="ph-liquid" id="ph-liquid"></div>
+            <span class="ph-vial-label" id="ph-vial-label">pH 7</span>
+          </div>
+          <span class="ph-bubble ph-bubble-one"></span><span class="ph-bubble ph-bubble-two"></span><span class="ph-bubble ph-bubble-three"></span>
+        </div>
+      </div>
+    </section>
+    <section class="section video-section" id="ai-video" aria-labelledby="ai-video-title">
+      <div class="container">
+        <div class="section-heading video-section-heading">
+          <div><p class="eyebrow">AI VIDEO LAB · 3D ТҮСІНДІРМЕ</p><h2 id="ai-video-title">Реакцияны көзбен көріңіз</h2></div>
+          <p>Сірке қышқылы мен ас содасы әрекеттескенде газ көпіршіктерінің қалай пайда болатынын қысқа бейнеден көріңіз.</p>
+        </div>
+        <article class="video-card">
+          <div class="video-frame">
+            <video id="chemistry-ai-video" controls playsinline preload="metadata" poster="assets/reaction-ai-poster.svg" aria-label="Ас содасы мен сірке қышқылы реакциясының қысқа AI бейнесі">
+              <source src="assets/reaction-ai.mp4" type="video/mp4">
+              Браузеріңіз бейнені ойната алмайды.
+            </video>
+            <img class="video-poster-fallback" id="video-poster-fallback" src="assets/reaction-ai-poster.svg" alt="Көпіршіктері бар зертханалық колба">
+            <div class="video-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button class="video-replay-button" id="video-replay-button" type="button" hidden>Анимацияны бастау</button>
+            <span class="video-badge">AI · 3D</span>
+            <span class="video-brand" aria-label="Химия LAB логотипі">
+              <img src="assets/logo.svg" alt="">
+              <span><strong>Химия</strong> LAB</span>
+            </span>
+          </div>
+          <div class="video-copy">
+            <p class="eyebrow">5 СЕКУНДТЫҚ ВИДЕОСАБАҚ</p>
+            <h3>Көпіршіктің ішінде не бар?</h3>
+            <p>Көпіршіктер — реакция кезінде түзілетін көмірқышқыл газы. Видеода ерітіндіден микродеңгейдегі бөлшектерге дейінгі көрініс беріледі.</p>
+            <div class="video-equation" aria-label="Реакция теңдеуі">NaHCO₃ + CH₃COOH <span>→</span> CH₃COONa + H₂O + CO₂↑</div>
+            <p class="video-footnote">Көрініс — оқу мақсатындағы визуалды модель. Нақты тәжірибені ересек адамның бақылауымен жасаңыз.</p>
+          </div>
+        </article>
       </div>
     </section>
     <section class="section">

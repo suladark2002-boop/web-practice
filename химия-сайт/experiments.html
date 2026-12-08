@@ -14,6 +14,113 @@
     <section class="page-banner"><div class="container"><p class="eyebrow">Практика</p><h1>Зертханалық жұмыстар</h1><p>Үй жағдайында кездесетін заттармен қарапайым құбылыстарды бақылаңыз.</p></div></section>
     <section class="section"><div class="container">
       <aside class="safety-note" role="note"><strong>Қауіпсіздік:</strong> Тәжірибелерді ересек адамның бақылауымен орындаңыз. Белгісіз заттарды араластырмаңыз, дәмін татпаңыз және көзге тигізбеңіз. Бұл бетте күшті қышқылдар мен қыздыру қолданылмайды.</aside>
+      <section class="lab-guidance" aria-labelledby="lab-guidance-title">
+        <div class="lab-guidance-heading">
+          <div><p class="eyebrow">Қауіпсіздік нұсқауы</p><h2 id="lab-guidance-title">Тәжірибеде дұрыс әрекет пен қатені тексеріңіз</h2></div>
+        </div>
+        <div class="lab-guidance-grid">
+          <div class="safety-checklist">
+            <h3>Зертхана ережелері</h3>
+            <label><input type="checkbox" class="safety-rule" value="Көзілдірік кию"> Көзілдірік кию</label>
+            <label><input type="checkbox" class="safety-rule" value="Қолды жуу"> Тәжірибеден кейін қолды жуу</label>
+            <label><input type="checkbox" class="safety-rule" value="Затты татқан жоқ"> Заттың дәмін немесе иісін тексермеу</label>
+            <label><input type="checkbox" class="safety-rule" value="Ересек бақылауы"> Ересек адамның бақылауы</label>
+            <label><input type="checkbox" class="safety-rule" value="Ыдыстарды белгілеу"> Ыдыстарды дұрыс белгілеу</label>
+            <button class="btn primary" id="safety-check-button" type="button">Дайындықты тексеру</button>
+            <p class="safety-check-result" id="safety-check-result" aria-live="polite"></p>
+          </div>
+          <div class="mistake-checker">
+            <h3>Қате әрекетті анықтау</h3>
+            <label for="mistake-action">Не істелді?</label>
+            <select id="mistake-action">
+              <option value="">Әрекетті таңдаңыз</option>
+              <option value="taste">Химикатты татып көру</option>
+              <option value="smell">Ыдысты иіскеп тұру</option>
+              <option value="mix">Белгісіз заттарды араластырған</option>
+              <option value="closed">Жабық ыдысқа газ шығарған</option>
+              <option value="glasses">Көзілдірік кимей жұмыс істеген</option>
+              <option value="safe">Қауіпсіздік ережесін сақтаған</option>
+            </select>
+            <button class="btn secondary" id="mistake-check-button" type="button">Қауіпін тексеру</button>
+            <p class="mistake-result" id="mistake-result" aria-live="polite">Әрекетті таңдап, дұрыс шешімге нұсқау алыңыз.</p>
+          </div>
+        </div>
+      </section>
+      <section class="virtual-experiment" aria-labelledby="virtual-experiment-title">
+        <div class="virtual-experiment-heading">
+          <div><p class="eyebrow">Қадамдық тәжірибе</p><h2 id="virtual-experiment-title">Сода мен сірке суының реакциясы</h2></div>
+          <span class="virtual-progress" id="virtual-progress">0 / 5</span>
+        </div>
+        <div class="virtual-progress-track"><span id="virtual-progress-bar"></span></div>
+        <div class="virtual-workbench">
+          <div class="virtual-illustration" id="virtual-illustration" aria-live="polite">
+            <div class="virtual-beaker"><div class="virtual-liquid" id="virtual-liquid"></div><span id="virtual-beaker-label">Ыдыс</span></div>
+          </div>
+          <div class="virtual-step-card">
+            <span id="virtual-step-number">1-қадам</span>
+            <h3 id="virtual-step-title">Әзірлік</h3>
+            <p id="virtual-step-text">Ашық мөлдір стақанды, ас содасы және ас сірке суын дайындаңыз.</p>
+            <div class="virtual-actions">
+              <button class="btn secondary" id="virtual-back" type="button" disabled>Артқа</button>
+              <button class="btn primary" id="virtual-next" type="button">Келесі қадам <span>→</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="reaction-simulator" aria-labelledby="reaction-simulator-title">
+        <div class="reaction-simulator-heading">
+          <div><p class="eyebrow">Виртуалды реакция</p><h2 id="reaction-simulator-title">Екі затты таңдап, реакцияны бақылаңыз</h2></div>
+          <button class="simulator-reset" id="simulator-reset" type="button">Қайта бастау ↻</button>
+        </div>
+        <div class="reaction-controls">
+          <label>Бірінші зат
+            <select id="reaction-substance-a">
+              <option value="">Затты таңдаңыз</option>
+              <option value="HCl">Тұз қышқылы · HCl</option>
+              <option value="NaOH">Натрий гидроксиді · NaOH</option>
+              <option value="NaHCO3">Ас содасы · NaHCO₃</option>
+              <option value="CH3COOH">Сірке қышқылы · CH₃COOH</option>
+              <option value="H2">Сутегі · H₂</option>
+              <option value="O2">Оттегі · O₂</option>
+              <option value="CuSO4">Мыс(II) сульфаты · CuSO₄</option>
+              <option value="Fe">Темір · Fe</option>
+            </select>
+          </label>
+          <span class="reaction-plus" aria-hidden="true">＋</span>
+          <label>Екінші зат
+            <select id="reaction-substance-b">
+              <option value="">Затты таңдаңыз</option>
+              <option value="HCl">Тұз қышқылы · HCl</option>
+              <option value="NaOH">Натрий гидроксиді · NaOH</option>
+              <option value="NaHCO3">Ас содасы · NaHCO₃</option>
+              <option value="CH3COOH">Сірке қышқылы · CH₃COOH</option>
+              <option value="H2">Сутегі · H₂</option>
+              <option value="O2">Оттегі · O₂</option>
+              <option value="CuSO4">Мыс(II) сульфаты · CuSO₄</option>
+              <option value="Fe">Темір · Fe</option>
+            </select>
+          </label>
+          <label>Индикатор
+            <select id="reaction-indicator">
+              <option value="cabbage">Қырыққабат индикаторы</option>
+              <option value="blue">Көк лакмус</option>
+              <option value="red">Қызыл лакмус</option>
+            </select>
+          </label>
+          <button class="btn primary simulator-run" id="simulator-run" type="button">Реакцияны бастау <span>→</span></button>
+        </div>
+        <div class="reaction-stage" id="reaction-stage" aria-live="polite">
+          <div class="reaction-beaker reaction-beaker-a"><span id="beaker-a-symbol">A</span><div class="reaction-liquid"></div></div>
+          <div class="reaction-flow" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="reaction-beaker reaction-beaker-b"><span id="beaker-b-symbol">B</span><div class="reaction-liquid"></div></div>
+          <div class="reaction-result-orb" id="reaction-result-orb"><strong id="reaction-result-symbol">?</strong></div>
+        </div>
+        <div class="reaction-output">
+          <span id="reaction-output-label">Қоспа таңдаңыз</span>
+          <h3 id="reaction-output-name">Реакция әлі басталмаған</h3>
+          <p id="reaction-output-info">Екі затты таңдап, реакцияны бастаңыз.</p>
+        </div>
+      </section>
       <div class="experiment-grid">
         <article class="experiment-card"><div class="exp-top"><span>Тәжірибе №1</span><span class="level">Қауіпсіз</span></div><h2>Қызыл қырыққабат индикаторы</h2><p>Қырыққабат шырынының түсі қышқыл және сілтілі ортаны ажыратуға көмектеседі.</p><details><summary>Қажетті заттар мен барысы</summary><ul><li>Қызыл қырыққабаттан дайындалған күлгін су</li><li>Екі мөлдір стақан, су және аздап ас содасы</li><li>Бірінші стақанға жай су, екіншісіне сода ерітіндісін құйыңыз. Екеуіне де индикатордан бірнеше тамшы қосып, түстерін салыстырыңыз.</li></ul></details><div class="result"><strong>Бақылау:</strong> Сода ерітіндісінде түс көкшіл-жасыл жаққа өзгереді. Ішпеңіз.</div></article>
         <article class="experiment-card"><div class="exp-top"><span>Тәжірибе №2</span><span class="level">Қауіпсіз</span></div><h2>Тұздың суда еруі</h2><p>Еріту кезінде заттың суда қалай таралатынын және ерітіндінің қанығуын бақылаңыз.</p><details><summary>Қажетті заттар мен барысы</summary><ul><li>Су, ас тұзы, қасық және мөлдір стақан</li><li>Тұзды суға аз-аздан қосып араластырыңыз.</li><li>Тұз ерімей түбінде қала бастаған сәтті бақылаңыз. Қыздырмаңыз.</li></ul></details><div class="result"><strong>Қорытынды:</strong> Белгілі бір мөлшерден кейін ерітінді қанығып, артық тұз ерімей қалады.</div></article>
