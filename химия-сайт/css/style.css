@@ -11,6 +11,1427 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Roboto+Slab:wght@600;700;800&family=Fira+Code:wght@500;600&display=swap&subset=cyrillic,cyrillic-ext");
 
+/* ---------- Негізгі орналасу ережелері ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin-top: 0;
+}
+
+.container {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  height: 76px;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 20px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.brand-mark img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 26px 0;
+  font-size: 14px;
+  transition: color .18s ease;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15px;
+  height: 3px;
+  background: currentColor;
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 560px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .85fr);
+  align-items: center;
+  gap: 50px;
+  padding: 54px 0;
+}
+
+.hero-copy h1 {
+  max-width: 10ch;
+  margin: 12px 0 18px;
+  font-size: clamp(52px, 7vw, 82px);
+  line-height: 1;
+}
+
+.hero-text {
+  margin-bottom: 28px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 0;
+  cursor: pointer;
+}
+
+.hero-visual {
+  min-height: 430px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-visual::before,
+.orbit,
+.molecule,
+.bubble {
+  position: absolute;
+}
+
+.hero-visual::before {
+  content: "";
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+}
+
+.orbit {
+  width: 300px;
+  height: 300px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  transform: rotate(20deg);
+}
+
+.orbit-two {
+  width: 250px;
+  height: 250px;
+  transform: rotate(-35deg);
+}
+
+.molecule {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.molecule img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+}
+
+.bubble {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 800;
+}
+
+.bubble-a {
+  top: 74px;
+  right: 80px;
+}
+
+.bubble-b {
+  bottom: 76px;
+  left: 72px;
+}
+
+.bubble-c {
+  bottom: 105px;
+  right: 36px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+
+.section-heading h2 {
+  margin: 6px 0 0;
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.feature-grid,
+.experiment-grid,
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.feature-card,
+.experiment-card,
+.member {
+  min-height: 210px;
+  padding: 24px;
+}
+
+.feature-card h3,
+.experiment-card h2,
+.member h2 {
+  margin: 12px 0 8px;
+}
+
+.icon-box {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+}
+
+.icon-box img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.feature-card p,
+.experiment-card p,
+.member span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.stats {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  color: #fff;
+}
+
+.stats div {
+  display: grid;
+  gap: 4px;
+}
+
+.stats strong {
+  display: block;
+}
+
+.footer {
+  padding: 28px 0;
+  color: #fff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer p {
+  margin: 0;
+  color: #c7d1e2;
+  font-size: 13px;
+}
+
+.page-banner {
+  padding: 54px 0;
+}
+
+.page-banner h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(42px, 6vw, 64px);
+}
+
+.page-banner p:last-child {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    height: 68px;
+  }
+
+  .site-header {
+    height: 68px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 20px;
+    right: 20px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 16px;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 6px 6px 0 var(--navy);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 4px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .feature-grid,
+  .experiment-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-grid {
+    gap: 10px;
+    padding: 38px 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 48px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .feature-grid,
+  .experiment-grid,
+  .team-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    padding: 28px 0;
+  }
+}
+
+/* ---------- Ішкі беттердің орналасуы ---------- */
+.theory-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 42px;
+  align-items: start;
+}
+
+.theory-nav {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.theory-nav a {
+  padding: 7px 0;
+  color: var(--muted);
+}
+
+.theory-block {
+  padding: 38px 0 46px;
+  scroll-margin-top: 90px;
+}
+
+.theory-block h2 {
+  margin: 8px 0 14px;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.periodic-toolbar,
+.element-filters,
+.series-row,
+.element-facts,
+.mixer-header,
+.mixer-grid,
+.lab-guidance-heading,
+.lab-guidance-grid,
+.virtual-experiment-heading,
+.virtual-workbench,
+.reaction-simulator-heading,
+.reaction-controls,
+.quiz-layout,
+.quiz-difficulty,
+.quiz-progress-row,
+.quiz-choices,
+.contact,
+.team-grid {
+  display: grid;
+}
+
+.periodic-toolbar {
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 16px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.legend-dot.metal { background: #62a5d8; }
+.legend-dot.nonmetal { background: #58bda5; }
+.legend-dot.metalloid { background: #e0ad52; }
+.legend-dot.noble { background: #9c89dc; }
+
+.element-filters {
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+
+.element-filter,
+.difficulty-button,
+.mixer-reset,
+.simulator-reset,
+.timer-toggle {
+  min-height: 40px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.element-search-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 800;
+}
+
+.element-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.search-hint {
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.periodic-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 8px 18px;
+}
+
+.periodic-table {
+  min-width: 920px;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(44px, 1fr));
+  grid-template-rows: repeat(7, 58px);
+  gap: 4px;
+}
+
+.series-table {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(44px, 1fr));
+  gap: 4px;
+  min-width: 700px;
+}
+
+.periodic-scroll + .series-row,
+.series-row {
+  margin-top: 12px;
+}
+
+.series-row {
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  overflow-x: auto;
+}
+
+.element {
+  min-width: 44px;
+  min-height: 58px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.element strong {
+  font-size: 8px;
+}
+
+.element b {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.element span {
+  max-width: 42px;
+  overflow: hidden;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.element-lab {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.atom-view {
+  min-height: 280px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(circle, #eef4ff 0 8%, transparent 9%), #f8fbff;
+}
+
+.nucleus {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--element-color, #55a9cf);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 0 30px var(--element-glow, transparent);
+  z-index: 2;
+}
+
+.electron-orbit {
+  position: absolute;
+  width: 180px;
+  height: 84px;
+  border: 2px solid rgba(39,66,216,.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.electron-orbit.orbit-b { transform: rotate(60deg); }
+.electron-orbit.orbit-c { transform: rotate(-60deg); }
+.electron-orbit i {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: -8px;
+  left: 83px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 3px 12px rgba(39,66,216,.38);
+}
+
+.electron-orbit.hidden {
+  display: none;
+}
+
+.element-details h3 {
+  margin: 6px 0;
+  font-size: 30px;
+}
+
+.element-facts {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.element-facts div {
+  min-width: 0;
+  padding: 10px;
+}
+
+.element-facts span,
+.element-facts strong {
+  display: block;
+}
+
+.element-facts strong {
+  margin-top: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.mixer-header,
+.lab-guidance-heading,
+.virtual-experiment-heading,
+.reaction-simulator-heading {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.mixer-grid {
+  grid-template-columns: 1fr 260px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  color: #fff;
+}
+
+.mixer-shelf,
+.mixer-result {
+  min-height: 170px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-md);
+}
+
+.mixer-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mixer-element-chip {
+  min-width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  background: #273654;
+}
+
+.mixer-flask-wrap {
+  min-height: 220px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.mixer-flask {
+  width: 150px;
+  height: 180px;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-top: 0;
+  border-radius: 18px 18px 50px 50px;
+  background: rgba(255,255,255,.08);
+}
+
+.flask-neck {
+  width: 70px;
+  height: 42px;
+  position: absolute;
+  top: -4px;
+  border: 4px solid #fff;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.flask-liquid {
+  width: 100%;
+  height: 52%;
+  background: rgba(85,199,243,.7);
+}
+
+.mixer-result h4,
+.mixer-result p {
+  color: #fff;
+}
+
+.reaction-grid,
+.rule-list,
+.experiment-grid,
+.feature-grid {
+  margin: 0;
+  padding: 0;
+}
+
+.reaction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.reaction-grid div {
+  padding: 18px;
+}
+
+.reaction-grid span {
+  font-size: 24px;
+}
+
+.formula {
+  margin-top: 18px;
+  padding: 18px;
+  color: #fff;
+  font-size: 22px;
+}
+
+.rule-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.rule-list li {
+  padding: 12px 14px 12px 42px;
+  position: relative;
+}
+
+.rule-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 16px;
+  font-weight: 900;
+}
+
+.lab-guidance,
+.virtual-experiment,
+.reaction-simulator,
+.quiz-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: #fff;
+}
+
+.lab-guidance-grid,
+.virtual-workbench {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.safety-checklist,
+.mistake-checker {
+  padding: 18px;
+}
+
+.safety-checklist label {
+  display: block;
+  margin: 10px 0;
+}
+
+.safety-check-result,
+.mistake-result {
+  min-height: 42px;
+  margin: 12px 0 0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.mistake-checker select,
+.reaction-simulator select {
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 12px;
+  padding: 8px;
+  background: #fff;
+}
+
+.virtual-progress-track,
+.quiz-progress-track {
+  height: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  background: #e6ebf1;
+}
+
+.virtual-progress-track span,
+.quiz-progress-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+}
+
+.virtual-workbench {
+  min-height: 320px;
+  margin-top: 16px;
+  padding: 22px;
+  border-radius: var(--r-md);
+  color: #fff;
+}
+
+.virtual-illustration,
+.reaction-stage {
+  min-height: 260px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.virtual-beaker,
+.reaction-beaker {
+  width: 150px;
+  height: 170px;
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-top: 0;
+  border-radius: 12px 12px 40px 40px;
+  background: rgba(255,255,255,.12);
+}
+
+.virtual-beaker span,
+.reaction-beaker span {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  color: var(--navy);
+  font-weight: 900;
+}
+
+.virtual-liquid,
+.reaction-liquid {
+  width: 100%;
+  height: 45%;
+  background: #55c7f3;
+}
+
+.virtual-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.reaction-controls {
+  grid-template-columns: 1fr 40px 1fr 1fr auto;
+  align-items: end;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.reaction-plus {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.reaction-stage {
+  grid-template-columns: 1fr 90px 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 22px;
+  color: #fff;
+}
+
+.reaction-beaker {
+  width: 120px;
+  justify-self: center;
+}
+
+.reaction-result-orb {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #273654;
+}
+
+.reaction-output {
+  min-height: 110px;
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.exp-top,
+.result {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.experiment-card details {
+  margin: 14px 0;
+  padding: 10px;
+}
+
+.experiment-card summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.level {
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 4px 8px;
+}
+
+.quiz-layout {
+  grid-template-columns: 220px minmax(0, 760px);
+  justify-content: center;
+  align-items: start;
+  gap: 28px;
+}
+
+.quiz-side {
+  text-align: center;
+}
+
+.quiz-score {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.quiz-score span {
+  display: block;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.quiz-difficulty {
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.quiz-progress-row {
+  grid-template-columns: 1fr auto;
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.quiz-question {
+  margin: 24px 0 18px;
+  font-size: 26px;
+}
+
+.quiz-choices {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.quiz-choice {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.choice-letter {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+}
+
+.quiz-result {
+  min-height: 44px;
+  margin: 16px 0;
+  padding: 10px 12px;
+  background: var(--desk);
+}
+
+.quiz-next {
+  margin-top: 4px;
+}
+
+.team-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 30px;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.contact {
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 36px;
+  color: #fff;
+}
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.contact-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+@media (max-width: 900px) {
+  .theory-layout,
+  .quiz-layout,
+  .lab-guidance-grid,
+  .virtual-workbench,
+  .element-lab,
+  .mixer-grid,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .theory-nav {
+    position: static;
+  }
+
+  .periodic-toolbar {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .element-filters,
+  .quiz-difficulty {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .element-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .reaction-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reaction-controls {
+    grid-template-columns: 1fr 36px 1fr;
+  }
+
+  .reaction-controls label:nth-of-type(3),
+  .reaction-controls .simulator-run {
+    grid-column: 1 / -1;
+  }
+
+  .reaction-stage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .element-lab,
+  .series-row,
+  .reaction-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .atom-view {
+    min-height: 220px;
+  }
+
+  .periodic-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .element-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .element-filter,
+  .difficulty-button {
+    width: 100%;
+  }
+
+  .mixer-grid,
+  .reaction-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reaction-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .reaction-plus,
+  .reaction-controls label:nth-of-type(3),
+  .reaction-controls .simulator-run {
+    grid-column: auto;
+  }
+
+  .lab-guidance-heading,
+  .virtual-experiment-heading,
+  .reaction-simulator-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .virtual-actions,
+  .exp-top {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Жаңалық карточкалары және іздеу ---------- */
+.facts-section {
+  background: rgba(255, 255, 255, .72);
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fact-card {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--navy);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.fact-card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--navy);
+}
+
+.fact-card h3 {
+  margin: 12px 0 8px;
+  color: var(--navy);
+}
+
+.fact-card p {
+  flex: 1;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.fact-card a {
+  color: var(--blue);
+  font-weight: 800;
+  border-bottom: 2px solid currentColor;
+}
+
+.fact-number {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-weight: 900;
+}
+
+.site-search-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-search-dialog {
+  width: min(620px, calc(100% - 28px));
+  max-height: min(680px, calc(100vh - 40px));
+  padding: 0;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--navy);
+  color: var(--ink);
+}
+
+.site-search-dialog::backdrop {
+  background: rgba(14, 26, 46, .58);
+  backdrop-filter: blur(3px);
+}
+
+.site-search-shell {
+  padding: 18px;
+}
+
+.site-search-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-search-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.site-search-close {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.site-search-results {
+  display: grid;
+  gap: 8px;
+  max-height: 480px;
+  overflow-y: auto;
+  margin-top: 14px;
+}
+
+.site-search-result {
+  display: block;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+}
+
+.site-search-result:hover,
+.site-search-result:focus-visible {
+  border-color: var(--blue);
+  background: #eef4ff;
+}
+
+.site-search-result strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--navy);
+}
+
+.site-search-result span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-card {
+    min-height: 200px;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-links.open {
+    top: 68px;
+  }
+}
+
 /* ---------- 1. Токендер ---------- */
 :root {
   --ink: #1b2740;
@@ -40,11 +1461,6 @@ body {
   letter-spacing: 0;
   color: var(--ink);
   background-color: var(--desk);
-  background-image:
-    linear-gradient(rgba(39,66,216,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(39,66,216,.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-attachment: fixed;
 }
 h1, h2, h3, .brand { font-family: var(--font-head); }
 h2, h3 { letter-spacing: -.2px; }
@@ -176,22 +1592,6 @@ p { max-width: 68ch; }
 .reaction-grid div { background: #fff; border: 1.5px solid var(--navy); border-radius: var(--r-md); }
 .reaction-grid span { font-family: var(--font-mono); color: var(--blue); }
 
-/* ---------- 10. Күннің элементі ---------- */
-.element-of-day-section { background: transparent; }
-.element-of-day {
-  background: var(--navy); border: 0; border-radius: var(--r-lg); position: relative;
-  box-shadow: 8px 8px 0 var(--blue);
-}
-.element-of-day::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--spectrum); }
-.element-of-day .eyebrow { color: var(--sun); }
-.element-reveal { border-radius: var(--r-md); background: #fff; border: 0; }
-.element-reveal strong { color: var(--navy); font-family: var(--font-head); }
-.element-reveal .reveal-number, .element-reveal span:last-child { color: var(--muted); font-family: var(--font-mono); }
-.discovery-button { background: var(--sun); color: var(--navy); }
-.discovery-button:hover { background: #fff; }
-.element-orbit-art { color: var(--sun); border-color: rgba(245,197,24,.5); }
-.element-orbit-art i { background: var(--sun); box-shadow: 0 0 14px var(--sun); }
-
 /* ---------- 11. Симулятор және араластырғыш ---------- */
 .reaction-simulator { background: #fff; border: 1.5px solid var(--navy); border-radius: var(--r-lg); box-shadow: 6px 6px 0 var(--navy); }
 .reaction-stage, .mixer-header, .virtual-workbench { background: var(--navy); }
@@ -249,7 +1649,7 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
 /* ---------- 15. Мобильді нұсқа ---------- */
 @media (max-width: 600px) {
   .feature-card, .experiment-card, .member, .quiz-card, .lab-guidance, .virtual-experiment, .reaction-simulator { box-shadow: 4px 4px 0 var(--navy); }
-  .element-of-day, .reaction-mixer, .contact { box-shadow: 5px 5px 0 var(--blue); }
+  .reaction-mixer, .contact { box-shadow: 5px 5px 0 var(--blue); }
   .hero h1 { letter-spacing: -1px; }
   .hero-visual::before { width: 250px; height: 250px; }
   .stats strong { font-size: 32px; }
@@ -360,4 +1760,488 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
   .ph-orbit-one, .ph-orbit-two, .ph-liquid, .ph-bubble { animation: none !important; }
   .video-particles i { animation: none !important; opacity: .7; }
   .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Жеңіл бет анимациялары ---------- */
+.hero-copy {
+  animation: pageEnter .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero-visual {
+  animation: pageEnterRight .75s cubic-bezier(.2,.7,.2,1) .08s both;
+}
+
+.bubble {
+  animation: softFloat 4s ease-in-out infinite alternate;
+}
+
+.bubble-b {
+  animation-delay: -1.2s;
+}
+
+.bubble-c {
+  animation-delay: -2.4s;
+}
+
+.fact-card,
+.feature-card,
+.experiment-card,
+.member,
+.element,
+.quiz-choice {
+  transition:
+    transform .18s cubic-bezier(.2,.7,.2,1),
+    box-shadow .18s ease,
+    border-color .18s ease,
+    background-color .18s ease;
+}
+
+.fact-card:hover,
+.feature-card:hover,
+.experiment-card:hover,
+.member:hover {
+  animation: cardLiftPulse .5s ease-out;
+}
+
+.btn,
+.difficulty-button,
+.element-filter,
+.timer-toggle,
+.mixer-reset,
+.simulator-reset,
+.site-search-button,
+.site-search-close {
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    background-color .15s ease,
+    color .15s ease;
+}
+
+.btn:not(:disabled):hover,
+.difficulty-button:hover,
+.element-filter:hover,
+.timer-toggle:hover,
+.mixer-reset:hover,
+.simulator-reset:hover,
+.site-search-button:hover,
+.site-search-close:hover {
+  transform: translateY(-2px);
+}
+
+.btn:not(:disabled):active,
+.difficulty-button:active,
+.element-filter:active,
+.timer-toggle:active,
+.mixer-reset:active,
+.simulator-reset:active,
+.site-search-button:active,
+.site-search-close:active {
+  transform: translateY(1px);
+}
+
+.nav-links a {
+  transition: color .18s ease, transform .18s ease;
+}
+
+.nav-links a:hover {
+  transform: translateY(-2px);
+}
+
+.ph-liquid,
+.virtual-liquid,
+.reaction-liquid,
+.flask-liquid {
+  transition: height .4s cubic-bezier(.2,.8,.2,1), background-color .35s ease;
+}
+
+.video-particles i {
+  will-change: transform, opacity;
+}
+
+.quiz-choice.correct {
+  animation: correctAnswer .42s ease-out;
+}
+
+.quiz-choice.incorrect {
+  animation: wrongAnswer .38s ease-out;
+}
+
+.site-search-dialog[open] {
+  animation: dialogEnter .22s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageEnterRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes softFloat {
+  from {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(7px) rotate(3deg);
+  }
+}
+
+@keyframes cardLiftPulse {
+  50% {
+    filter: brightness(1.015);
+  }
+}
+
+@keyframes correctAnswer {
+  45% {
+    transform: scale(1.012);
+  }
+}
+
+@keyframes wrongAnswer {
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes dialogEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-visual,
+  .bubble,
+  .fact-card:hover,
+  .feature-card:hover,
+  .experiment-card:hover,
+  .member:hover,
+  .quiz-choice.correct,
+  .quiz-choice.incorrect,
+  .site-search-dialog[open] {
+    animation: none !important;
+  }
+
+  .nav-links a,
+  .btn,
+  .difficulty-button,
+  .element-filter,
+  .timer-toggle,
+  .mixer-reset,
+  .simulator-reset,
+  .site-search-button,
+  .site-search-close {
+    transition: none !important;
+  }
+}
+
+/* ---------- Периодтық кесте анимациялары ---------- */
+.periodic-table .element,
+.series-table .element {
+  --element-delay: 0ms;
+  opacity: 0;
+  transform: scale(.72) translateY(8px);
+  animation: periodicElementIn .38s cubic-bezier(.2,.75,.2,1) var(--element-delay) forwards;
+  will-change: transform, opacity;
+}
+
+.periodic-table .element:nth-child(3n),
+.series-table .element:nth-child(3n) {
+  --element-delay: 18ms;
+}
+
+.periodic-table .element:nth-child(4n),
+.series-table .element:nth-child(4n) {
+  --element-delay: 36ms;
+}
+
+.periodic-table .element:hover,
+.series-table .element:hover {
+  animation: periodicElementPulse .42s ease-out;
+}
+
+.periodic-table .element.selected,
+.series-table .element.selected {
+  position: relative;
+  z-index: 6;
+  animation: periodicElementSelected .46s cubic-bezier(.2,.75,.2,1);
+}
+
+.element-lab {
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.nucleus.pulse {
+  animation: nucleusPulse .55s cubic-bezier(.2,.75,.2,1);
+}
+
+.electron-orbit i {
+  animation: electronDotMove 4.8s linear infinite;
+}
+
+.electron-orbit.orbit-b i {
+  animation-delay: -1.6s;
+  animation-duration: 6.2s;
+}
+
+.electron-orbit.orbit-c i {
+  animation-delay: -3.1s;
+  animation-duration: 7.4s;
+}
+
+.atom-view.atom-changing .nucleus {
+  animation: nucleusPulse .55s cubic-bezier(.2,.75,.2,1),
+             nucleusGlow 1.2s ease-out;
+}
+
+.atom-view::before,
+.atom-view::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--element-color, #55a9cf);
+  box-shadow:
+    34px -48px 0 -2px var(--element-color, #55a9cf),
+    -42px 36px 0 -3px var(--element-color, #55a9cf);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.atom-view.atom-changing::before {
+  animation: atomParticleOne .75s ease-out;
+}
+
+.atom-view.atom-changing::after {
+  animation: atomParticleTwo .75s .08s ease-out;
+}
+
+.element-details.element-changing .eyebrow,
+.element-details.element-changing h3,
+.element-details.element-changing #element-info,
+.element-details.element-changing .element-facts,
+.element-details.element-changing .mixer-add-selected {
+  animation: elementInfoIn .42s cubic-bezier(.2,.75,.2,1) both;
+}
+
+.element-details.element-changing h3 {
+  animation-delay: 35ms;
+}
+
+.element-details.element-changing #element-info {
+  animation-delay: 70ms;
+}
+
+.element-details.element-changing .element-facts {
+  animation-delay: 105ms;
+}
+
+.element-details.element-changing .mixer-add-selected {
+  animation-delay: 140ms;
+}
+
+.element-lab {
+  --element-color: #55a9cf;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.element-lab.atom-changing {
+  animation: elementLabPulse .65s ease-out;
+}
+
+.electron-orbit.orbit-b i {
+  animation-delay: -.6s;
+}
+
+.electron-orbit.orbit-c i {
+  animation-delay: -1.2s;
+}
+
+@keyframes periodicElementIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes periodicElementPulse {
+  50% {
+    transform: scale(1.42) translateY(-2px);
+  }
+}
+
+@keyframes periodicElementSelected {
+  35% {
+    transform: scale(1.28) translateY(-4px);
+  }
+  70% {
+    transform: scale(.96) translateY(1px);
+  }
+}
+
+@keyframes nucleusPulse {
+  35% {
+    transform: scale(1.14);
+    box-shadow: 0 0 48px var(--element-glow, transparent);
+  }
+  70% {
+    transform: scale(.96);
+  }
+}
+
+@keyframes electronDotMove {
+  0% {
+    top: -8px;
+    left: 83px;
+  }
+  25% {
+    top: 35px;
+    left: 174px;
+  }
+  50% {
+    top: 78px;
+    left: 83px;
+  }
+  75% {
+    top: 35px;
+    left: -8px;
+  }
+  100% {
+    top: -8px;
+    left: 83px;
+  }
+}
+
+@keyframes electronOrbitA {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes electronOrbitB {
+  from {
+    transform: rotate(60deg);
+  }
+  to {
+    transform: rotate(420deg);
+  }
+}
+
+@keyframes electronOrbitC {
+  from {
+    transform: rotate(-60deg);
+  }
+  to {
+    transform: rotate(300deg);
+  }
+}
+
+@keyframes nucleusGlow {
+  40% {
+    box-shadow: 0 0 18px var(--element-glow, transparent),
+                0 0 48px var(--element-glow, transparent);
+  }
+  100% {
+    box-shadow: 0 0 30px var(--element-glow, transparent);
+  }
+}
+
+@keyframes atomParticleOne {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(.2);
+  }
+  35% {
+    opacity: .9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-70px, -110px) scale(.7);
+  }
+}
+
+@keyframes atomParticleTwo {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(.2);
+  }
+  35% {
+    opacity: .75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(82px, 88px) scale(.6);
+  }
+}
+
+@keyframes elementInfoIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes elementLabPulse {
+  35% {
+    border-color: var(--element-color, #55a9cf);
+    box-shadow: 6px 6px 0 var(--element-color, #55a9cf);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .periodic-table .element,
+  .series-table .element,
+  .periodic-table .element.selected,
+  .nucleus.pulse,
+  .electron-orbit i,
+  .electron-orbit.orbit-a,
+  .electron-orbit.orbit-b,
+  .electron-orbit.orbit-c,
+  .atom-view.atom-changing::before,
+  .atom-view.atom-changing::after,
+  .atom-view.atom-changing .nucleus,
+  .element-details.element-changing *,
+  .element-lab.atom-changing {
+    animation: none !important;
+  }
+
+  .periodic-table .element,
+  .series-table .element {
+    opacity: 1;
+    transform: none;
+  }
 }
