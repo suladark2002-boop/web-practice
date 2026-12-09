@@ -1678,6 +1678,286 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
 .molecule-result > span { color: var(--sun); font-family: var(--font-mono); font-size: 11px; font-weight: 900; text-transform: uppercase; }.molecule-result strong { display: block; margin-top: 4px; font-size: 21px; }.molecule-result p { margin: 3px 0 0; color: #c1cae0; }
 @keyframes atomDrop { from { opacity: 0; transform: translateY(-24px) scale(.6); } }
 
+/* ---------- 17. Ішкі беттер: басты бетпен ортақ түнгі зертхана стилі ---------- */
+.inner-page {
+  color: #dce8f7;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(28, 91, 146, .2), transparent 34rem),
+    radial-gradient(ellipse at 88% 44%, rgba(14, 104, 128, .12), transparent 30rem),
+    #071326;
+}
+
+.inner-page main { min-height: 70vh; }
+.inner-page .section { position: relative; }
+.inner-page .page-banner {
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 82px) 0;
+  border-bottom: 1px solid rgba(118, 180, 215, .16);
+  background:
+    radial-gradient(ellipse at 78% 32%, rgba(40, 142, 178, .2), transparent 24rem),
+    linear-gradient(115deg, #0b1c38 0%, #10264a 57%, #0b1d37 100%);
+}
+.inner-page .page-banner::before {
+  z-index: -1;
+  height: 3px;
+  opacity: .9;
+  background: linear-gradient(90deg, #50d8e8, #53a8ef 42%, #ffc45e 78%, #50d8e8);
+  background-size: 180% 100%;
+  animation: pageAccentFlow 9s linear infinite;
+}
+.inner-page .page-banner::after {
+  z-index: -1;
+  width: min(34vw, 380px);
+  height: min(34vw, 380px);
+  right: 9%;
+  left: auto;
+  top: 50%;
+  border: 1px solid rgba(100, 215, 235, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(90, 174, 227, .035), 0 0 0 52px rgba(90, 174, 227, .025);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.inner-page .page-banner h1 {
+  max-width: 18ch;
+  color: #f4f8ff;
+  font-size: clamp(38px, 5.4vw, 62px);
+  letter-spacing: -1.5px;
+  line-height: 1.08;
+}
+.inner-page .page-banner .eyebrow,
+.inner-page .eyebrow { color: #78dcec; }
+.inner-page .page-banner p:last-child { color: #bacbe0; }
+
+.inner-page .section-heading h2,
+.inner-page .theory-block h2,
+.inner-page .theory-block h3,
+.inner-page .lab-guidance h2,
+.inner-page .lab-guidance h3,
+.inner-page .virtual-experiment h2,
+.inner-page .reaction-simulator h2,
+.inner-page .experiment-card h2,
+.inner-page .member h2,
+.inner-page .quiz-question,
+.inner-page .element-details h3,
+.inner-page .molecule-builder-heading h3,
+.inner-page .mistake-checker h3,
+.inner-page .safety-checklist h3 {
+  color: #f2f7ff;
+}
+.inner-page .theory-block > p:not(.eyebrow),
+.inner-page .theory-nav,
+.inner-page .lab-guidance,
+.inner-page .virtual-experiment,
+.inner-page .reaction-simulator,
+.inner-page .experiment-card,
+.inner-page .member,
+.inner-page .quiz-card,
+.inner-page .quiz-side,
+.inner-page .element-lab,
+.inner-page .molecule-builder {
+  color: #cfdded;
+}
+
+.inner-page .theory-nav,
+.inner-page .theory-block,
+.inner-page .lab-guidance,
+.inner-page .virtual-experiment,
+.inner-page .reaction-simulator,
+.inner-page .quiz-card,
+.inner-page .element-lab,
+.inner-page .molecule-builder,
+.inner-page .experiment-card,
+.inner-page .member {
+  border: 1px solid rgba(120, 180, 218, .2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(17, 39, 71, .96), rgba(10, 27, 51, .97));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .025);
+}
+.inner-page .theory-nav {
+  border-left: 1px solid rgba(120, 180, 218, .2);
+  padding: 18px;
+}
+.inner-page .theory-nav strong { color: #f2f7ff; }
+.inner-page .theory-nav a { color: #aebfd4; transition: color .18s, transform .18s; }
+.inner-page .theory-nav a:hover { color: #75e1f0; transform: translateX(3px); }
+.inner-page .theory-block { margin-bottom: 22px; padding: clamp(22px, 4vw, 38px); }
+.inner-page .theory-block > p:not(.eyebrow) { color: #bacbe0; line-height: 1.75; }
+.inner-page .theory-block h2 { margin-top: 8px; }
+
+/* Периодтық кестенің категориялық түстері өзгеріссіз қалады. */
+.inner-page .periodic-toolbar { color: #b8c9dc; }
+.inner-page .element-filters { gap: 9px; }
+.inner-page .element-filter,
+.inner-page .difficulty-button,
+.inner-page .molecule-reset,
+.inner-page .simulator-reset,
+.inner-page .mixer-reset,
+.inner-page .timer-toggle {
+  border-color: rgba(121, 193, 222, .34);
+  background: rgba(9, 27, 50, .78);
+  color: #dce9f7;
+  box-shadow: none;
+}
+.inner-page .element-filter:hover,
+.inner-page .difficulty-button:hover,
+.inner-page .element-filter.active,
+.inner-page .difficulty-button.active {
+  border-color: #68d7e7;
+  background: #153c60;
+  color: #eafcff;
+}
+.inner-page .element-search {
+  border-color: rgba(121, 193, 222, .36);
+  border-radius: 9px;
+  background: #091a31;
+  color: #edf7ff;
+}
+.inner-page .element-search::placeholder { color: #8298b2; }
+.inner-page .element-search-label,
+.inner-page .search-hint,
+.inner-page .series-row > strong { color: #aebfd4; }
+.inner-page .element-lab { box-shadow: 0 16px 38px rgba(0, 0, 0, .2); }
+.inner-page .atom-view {
+  border: 1px solid rgba(107, 213, 236, .22);
+  background: radial-gradient(circle at center, rgba(48, 158, 204, .22), transparent 42%), #0a1c35;
+}
+.inner-page .element-facts div { border-color: rgba(120, 180, 218, .2); border-radius: 8px; background: rgba(5, 19, 38, .4); }
+.inner-page .element-facts span { color: #9fb3ca; }
+.inner-page .element-facts strong { color: #e3f0ff; }
+.inner-page .molecule-builder { margin-top: 24px; }
+.inner-page .molecule-canvas {
+  border-color: rgba(102, 197, 224, .36);
+  background: radial-gradient(circle, rgba(67, 185, 219, .14) 1px, transparent 1px), #0a1b33;
+}
+.inner-page .molecule-placeholder { color: #98abc2; }
+.inner-page .reaction-grid div,
+.inner-page .rule-list li {
+  border: 1px solid rgba(120, 180, 218, .2);
+  border-radius: 10px;
+  background: rgba(7, 23, 44, .72);
+  color: #d4e1f0;
+}
+.inner-page .reaction-grid h3 { color: #f1f7ff; }
+.inner-page .reaction-grid p { color: #adbed3; }
+.inner-page .reaction-grid span { color: #76dfed; }
+.inner-page .rule-list li { border-left: 4px solid #55d2dc; }
+.inner-page .rule-list li::before { color: #71e0e6; }
+
+.inner-page .lab-guidance,
+.inner-page .virtual-experiment,
+.inner-page .reaction-simulator { padding: clamp(20px, 3.6vw, 30px); }
+.inner-page .lab-guidance-grid { align-items: stretch; }
+.inner-page .safety-checklist,
+.inner-page .mistake-checker {
+  border: 1px solid rgba(120, 180, 218, .2);
+  border-radius: 12px;
+  background: rgba(5, 20, 39, .58);
+  color: #d4e1f0;
+}
+.inner-page .safety-checklist label,
+.inner-page .mistake-checker label,
+.inner-page .reaction-controls label { color: #c9d8e8; }
+.inner-page .safety-note {
+  margin-bottom: 24px;
+  border-color: rgba(255, 190, 83, .55);
+  background: linear-gradient(110deg, rgba(112, 69, 15, .55), rgba(76, 53, 22, .42));
+  color: #ffdda2;
+}
+.inner-page .virtual-progress-track,
+.inner-page .quiz-progress-track { background: rgba(4, 15, 31, .8); }
+.inner-page .virtual-workbench { border: 1px solid rgba(109, 191, 224, .24); border-radius: 12px; background: linear-gradient(130deg, #091b34, #122f52); }
+.inner-page .virtual-step-card { color: #d6e4f4; }
+.inner-page .virtual-step-card h3 { color: #f4f8ff; }
+.inner-page .reaction-output {
+  border-color: rgba(104, 201, 227, .35);
+  background: rgba(5, 20, 39, .62);
+  color: #dce9f7;
+}
+.inner-page .reaction-output h3 { color: #f1f7ff; }
+.inner-page .reaction-output p { color: #afc2d8; }
+.inner-page .reaction-output > span { color: #79dfee; }
+.inner-page .experiment-card { border-top: 4px solid #58cddd; }
+.inner-page .experiment-card:hover,
+.inner-page .member:hover {
+  border-color: rgba(102, 218, 235, .54);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, .3), 0 0 24px rgba(50, 178, 212, .1);
+}
+.inner-page .experiment-card p,
+.inner-page .member span { color: #acbfd5; }
+.inner-page .experiment-card details { border: 1px solid rgba(120, 180, 218, .18); background: rgba(5, 20, 39, .55); color: #d2dfed; }
+.inner-page .experiment-card summary { color: #dff7ff; }
+.inner-page .result { color: #a9bfd5; }
+.inner-page .result strong { color: #80e0ed; }
+
+.inner-page .quiz-side > p { color: #b4c7dc; }
+.inner-page .quiz-side > p strong { color: #f4f8ff; }
+.inner-page .quiz-score { box-shadow: 0 0 0 1px rgba(117, 208, 233, .4), 0 0 42px rgba(45, 172, 214, .17); }
+.inner-page .quiz-streak { border-color: rgba(255, 187, 83, .45); background: rgba(93, 57, 16, .42); color: #ffd48f; }
+.inner-page .quiz-timer-row {
+  border-color: rgba(120, 180, 218, .2);
+  background: rgba(5, 20, 39, .58);
+  color: #b8cadd;
+}
+.inner-page .quiz-timer-row strong { color: #e8f4ff; }
+.inner-page .quiz-progress-row { color: #b8cadd; }
+.inner-page .quiz-choice {
+  border-color: rgba(120, 180, 218, .28);
+  background: rgba(6, 23, 44, .76);
+  color: #e1ecf8;
+  box-shadow: 0 3px 0 rgba(3, 13, 29, .9);
+}
+.inner-page .quiz-choice:not(:disabled):hover { border-color: #68d7e7; background: #133858; color: #f2fcff; }
+.inner-page .choice-letter { background: #17466a; }
+.inner-page .quiz-result { border: 1px solid rgba(120, 180, 218, .16); background: rgba(5, 20, 39, .58); color: #c1d1e2; }
+.inner-page .member { border-top: 4px solid #58cddd; }
+.inner-page .contact { border: 1px solid rgba(120, 180, 218, .2); box-shadow: 0 18px 42px rgba(0, 0, 0, .24); background: linear-gradient(130deg, #102747, #0b1c36); }
+.inner-page .contact > div > p:last-child { color: #b8cadd; }
+.inner-page .contact-form input,
+.inner-page .contact-form textarea,
+.inner-page select {
+  border: 1px solid rgba(130, 186, 219, .34);
+  border-radius: 8px;
+  background-color: #081a31;
+  color: #edf6ff;
+}
+.inner-page .contact-form input::placeholder,
+.inner-page .contact-form textarea::placeholder { color: #8198b2; }
+.inner-page select option { background: #102442; color: #edf6ff; }
+.inner-page .contact-form input:focus,
+.inner-page .contact-form textarea:focus,
+.inner-page select:focus,
+.inner-page .element-search:focus { outline: 2px solid rgba(91, 216, 234, .5); outline-offset: 2px; }
+.inner-page .contact-form #contact-result { color: #b9f0dd; }
+.inner-page .footer { background: #061022; }
+
+@keyframes pageAccentFlow { to { background-position: 180% 0; } }
+@media (max-width: 900px) {
+  .inner-page .page-banner::after { right: 4%; opacity: .7; }
+  .inner-page .theory-nav { background: linear-gradient(145deg, rgba(17, 39, 71, .96), rgba(10, 27, 51, .97)); }
+}
+@media (max-width: 600px) {
+  .inner-page .page-banner { padding: 44px 0; }
+  .inner-page .page-banner::after { width: 210px; height: 210px; right: -72px; opacity: .45; }
+  .inner-page .theory-block { padding: 22px 17px; }
+  .inner-page .lab-guidance,
+  .inner-page .virtual-experiment,
+  .inner-page .reaction-simulator,
+  .inner-page .molecule-builder { padding: 19px; }
+  .inner-page .contact { padding: 24px 19px; }
+  .inner-page .experiment-card,
+  .inner-page .member,
+  .inner-page .quiz-card,
+  .inner-page .lab-guidance,
+  .inner-page .virtual-experiment,
+  .inner-page .reaction-simulator { box-shadow: 0 12px 28px rgba(0, 0, 0, .2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner-page .page-banner::before { animation: none; }
+  .inner-page .theory-nav a { transition: none; }
+}
+
 /* -------- Уақыт және жауап анимациясы -------- */
 .quiz-timer-row { display: flex; align-items: center; gap: 10px; margin: -4px 0 14px; padding: 10px 12px; border: 1.5px solid var(--navy); border-radius: var(--r-sm); background: var(--desk); color: var(--muted); font-size: 13px; font-weight: 800; }
 .quiz-timer-row strong { min-width: 52px; margin-left: auto; color: var(--navy); font-size: 18px; font-family: var(--font-mono); }.quiz-timer-row strong.warning { color: var(--litmus-red); animation: timerPulse .8s ease-in-out infinite alternate; }
