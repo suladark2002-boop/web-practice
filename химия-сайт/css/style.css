@@ -1066,6 +1066,13 @@ ul {
   margin-bottom: 16px;
 }
 
+.quiz-level-note {
+  margin: -8px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
 .quiz-progress-row {
   grid-template-columns: 1fr auto;
   margin-top: 12px;
@@ -1902,6 +1909,7 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
 }
 .inner-page .quiz-timer-row strong { color: #e8f4ff; }
 .inner-page .quiz-progress-row { color: #b8cadd; }
+.inner-page .quiz-level-note { color: #8fa9c4; }
 .inner-page .quiz-choice {
   border-color: rgba(120, 180, 218, .28);
   background: rgba(6, 23, 44, .76);

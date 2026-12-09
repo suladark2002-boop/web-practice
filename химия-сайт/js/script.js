@@ -387,14 +387,17 @@ if (quizGame) {
     { difficulty: "easy", question: "Ас тұзының формуласы қайсы?", answers: ["HCl", "NaOH", "NaCl"], correct: "NaCl", explain: "Ас тұзы натрий мен хлор атомдарынан құралған." },
     { difficulty: "easy", question: "Көмірқышқыл газының формуласы қандай?", answers: ["CO₂", "O₂", "H₂"], correct: "CO₂", explain: "Көмірқышқыл газы бір көміртек және екі оттегі атомынан тұрады." },
     { difficulty: "easy", question: "Қай газ оттегіні ауамен араластырғанда адамдар тыныс алады?", answers: ["Азот", "Оттегі", "Гелий"], correct: "Оттегі", explain: "Оттегі тыныс алу және тотығу реакциялары үшін қажет." },
+    { difficulty: "easy", question: "Ас содасының химиялық формуласы қандай?", answers: ["NaHCO₃", "NaCl", "CO₂"], correct: "NaHCO₃", explain: "Ас содасы — натрий гидрокарбонаты, оның формуласы NaHCO₃." },
     { difficulty: "medium", question: "Химиялық элементтің реттік нөмірі нені көрсетеді?", answers: ["Нейтрон санын", "Протон санын", "Молекула санын"], correct: "Протон санын", explain: "Реттік нөмір атом ядросындағы протон санымен тең." },
     { difficulty: "medium", question: "Қышқыл ортада көк лакмус қандай түске өзгереді?", answers: ["Қызылға", "Жасылға", "Өзгермейді"], correct: "Қызылға", explain: "Көк лакмус қышқыл ортада қызыл түске айналады." },
     { difficulty: "medium", question: "Химиялық реакция кезінде не түзіледі?", answers: ["Жаңа заттар", "Тек жаңа пішін", "Тек жаңа көлем"], correct: "Жаңа заттар", explain: "Реакцияда атомдар қайта топтасып, қасиеттері басқа заттар пайда болады." },
     { difficulty: "medium", question: "Асыл газдар периодтық кестенің қай тобында орналасқан?", answers: ["1-топта", "18-топта", "2-топта"], correct: "18-топта", explain: "Гелий, неон және аргон сияқты асыл газдар 18-топқа жатады." },
+    { difficulty: "medium", question: "pH мәні 7 болатын орта қандай?", answers: ["Қышқыл", "Бейтарап", "Сілтілі"], correct: "Бейтарап", explain: "pH 7 — бейтарап ортаның көрсеткіші; таза су осыған жуық." },
     { difficulty: "hard", question: "Бөлме температурасында сұйық күйде болатын металл?", answers: ["Темір", "Сынап", "Мыс"], correct: "Сынап", explain: "Сынап қалыпты бөлме температурасында сұйық күйде болады." },
     { difficulty: "hard", question: "Нейтралдану реакциясының негізгі өнімі қандай болады?", answers: ["Тек газ", "Тұз және су", "Тек металл"], correct: "Тұз және су", explain: "Қышқыл мен негіз реакциясында әдетте тұз және су түзіледі." },
     { difficulty: "hard", question: "Атомның сыртқы қабатындағы электрондар не деп аталады?", answers: ["Валенттік электрондар", "Жартылай өткізгіштер", "Изотоптар"], correct: "Валенттік электрондар", explain: "Валенттік электрондар химиялық байланысқа қатысуға мүмкіндік береді." },
-    { difficulty: "hard", question: "Изотоптардың айырмашылығы неде?", answers: ["Протон санында", "Нейтрон санында", "Электрон зарядында"], correct: "Нейтрон санында", explain: "Изотоптар бір элементтің әртүрлі нейтрон саны бар нұсқалары." }
+    { difficulty: "hard", question: "Изотоптардың айырмашылығы неде?", answers: ["Протон санында", "Нейтрон санында", "Электрон зарядында"], correct: "Нейтрон санында", explain: "Изотоптар бір элементтің әртүрлі нейтрон саны бар нұсқалары." },
+    { difficulty: "hard", question: "1 моль затта шамамен қанша бөлшек бар?", answers: ["6,02 × 10²³", "3,14 × 10⁸", "1,00 × 10³"], correct: "6,02 × 10²³", explain: "Авогадро тұрақтысы бойынша 1 мольде шамамен 6,02 × 10²³ бөлшек болады." }
   ];
   const scoreLabel = document.querySelector("#score");
   const bestLabel = document.querySelector("#best-score");
@@ -404,6 +407,12 @@ if (quizGame) {
   const resultLabel = document.querySelector("#quiz-result");
   const nextButton = document.querySelector("#quiz-next");
   const streakLabel = document.querySelector("#quiz-streak");
+  const levelNote = document.querySelector("#quiz-level-note");
+  const levels = {
+    easy: { title: "Оңай", points: 10, bestKey: "chemistry-quiz-best-easy" },
+    medium: { title: "Орташа", points: 15, bestKey: "chemistry-quiz-best-medium" },
+    hard: { title: "Қиын", points: 20, bestKey: "chemistry-quiz-best-hard" }
+  };
   let order = [];
   let current = 0;
   let score = 0;
@@ -414,13 +423,21 @@ if (quizGame) {
   let timerEnabled = true;
   let timeLeft = 30;
   let timerInterval = null;
-  let best = Number(localStorage.getItem("chemistry-quiz-best") || 0);
-  bestLabel.textContent = best;
+  let best = 0;
+  const loadBest = () => {
+    const stored = localStorage.getItem(levels[activeDifficulty].bestKey);
+    const legacyEasyBest = activeDifficulty === "easy" ? localStorage.getItem("chemistry-quiz-best") : null;
+    best = Number(stored ?? legacyEasyBest ?? 0);
+    bestLabel.textContent = best;
+    levelNote.textContent = `${levels[activeDifficulty].title} деңгейі: дұрыс жауапқа ${levels[activeDifficulty].points} ұпай.`;
+  };
+  loadBest();
 
   document.querySelectorAll(".difficulty-button").forEach((button) => {
     button.addEventListener("click", () => {
       activeDifficulty = button.dataset.difficulty;
       document.querySelectorAll(".difficulty-button").forEach((item) => item.classList.toggle("active", item === button));
+      loadBest();
       startQuiz();
     });
   });
@@ -457,7 +474,7 @@ if (quizGame) {
           });
           quizGame.closest(".quiz-card").classList.remove("answer-wrong");
           quizGame.closest(".quiz-card").classList.add("answer-wrong");
-          resultLabel.textContent = `Уақыт бітті. Дұрыс жауап: ${order[current].correct}.`;
+          resultLabel.textContent = `Уақыт бітті. Дұрыс жауап: ${order[current].correct}. ${order[current].explain}`;
           resultLabel.className = "quiz-result is-incorrect";
           nextButton.textContent = current === order.length - 1 ? "Нәтижені көру ✨" : "Келесі сұрақ →";
           nextButton.hidden = false;
@@ -486,7 +503,7 @@ if (quizGame) {
     streakLabel.textContent = "Қатарынан: 0";
     stopTimer();
     nextButton.hidden = true;
-    resultLabel.textContent = "Дұрыс жауапқа 10 ұпай, ал қатарынан дұрыс жауаптарға бонустық ұпай беріледі.";
+    resultLabel.textContent = `Дұрыс жауапқа ${levels[activeDifficulty].points} ұпай беріледі. Қатарынан 3 дұрыс жауаптан бастап +5 бонус қосылады.`;
     renderQuestion();
   };
 
@@ -536,17 +553,17 @@ if (quizGame) {
       streak++;
       correctCount++;
       const bonus = streak >= 3 ? 5 : 0;
-      score += 10 + bonus;
+      score += levels[activeDifficulty].points + bonus;
       scoreLabel.textContent = score;
       streakLabel.textContent = `Қатарынан: ${streak}${bonus ? " · +5 бонус!" : ""}`;
-      resultLabel.textContent = `Дұрыс! ${item.explain}`;
+      resultLabel.textContent = `Дұрыс! +${levels[activeDifficulty].points} ұпай${bonus ? " және +5 бонус" : ""}. ${item.explain}`;
       resultLabel.classList.add("is-correct");
       quizCard.classList.add("answer-correct");
     } else {
       streak = 0;
       streakLabel.textContent = "Қатарынан: 0";
       selected.classList.add("incorrect");
-      resultLabel.textContent = `Бұл жолы дұрыс болмады. ${item.explain}`;
+      resultLabel.textContent = `Бұл жолы дұрыс болмады. Дұрыс жауап: ${item.correct}. ${item.explain}`;
       resultLabel.classList.add("is-incorrect");
       quizCard.classList.add("answer-wrong");
     }
@@ -565,7 +582,7 @@ if (quizGame) {
     heading.textContent = percent === 100 ? "Керемет! Нағыз химия білгірісің! 🏆" : percent >= 60 ? "Жақсы нәтиже! Тағы бір айналым? 🧪" : "Жақсы бастама! Тағы байқап көр! ⚗️";
     const summary = document.createElement("p");
     summary.className = "quiz-summary";
-    summary.textContent = `${correctCount}/${order.length} дұрыс жауап · ${percent}% · ${score} ұпай`;
+    summary.textContent = `${levels[activeDifficulty].title} деңгейі · ${correctCount}/${order.length} дұрыс жауап · ${percent}% · ${score} ұпай`;
     const replay = document.createElement("button");
     replay.className = "btn primary";
     replay.type = "button";
