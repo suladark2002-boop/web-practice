@@ -1882,6 +1882,191 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
   }
 }
 
+/* Кинематографиялық химия зертханасы — басты бет */
+.site-header {
+  background: rgba(4, 13, 28, .96);
+  border-bottom: 1px solid rgba(147, 181, 211, .14);
+  box-shadow: none;
+}
+
+.site-header::after {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(65, 213, 240, .8) 36%, rgba(255, 174, 69, .72) 70%, transparent);
+}
+
+.site-header .brand { color: #f2f7ff; }
+.site-header .brand strong { color: #79deef; -webkit-text-fill-color: currentColor; }
+.site-header .brand-mark { background: rgba(255, 255, 255, .08); border: 1px solid rgba(164, 205, 231, .18); }
+.site-header .nav-links a { color: #b9c7d9; }
+.site-header .nav-links a.active { color: #f7fbff; }
+.site-header .nav-links a.active::after { background: #60d8ec; }
+.site-header .menu-toggle { border-color: rgba(164, 205, 231, .38); background: rgba(255, 255, 255, .08); color: #effaff; }
+
+.hero-showcase {
+  min-height: min(790px, calc(100svh - 76px));
+  position: relative;
+  color: #f4f7fb;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(132, 172, 207, .13);
+  background:
+    radial-gradient(ellipse at 26% 45%, rgba(8, 86, 133, .28), transparent 39%),
+    radial-gradient(ellipse at 72% 96%, rgba(20, 64, 109, .25), transparent 48%),
+    linear-gradient(110deg, #07152a 0%, #061225 53%, #040d1c 100%);
+}
+
+.hero-showcase .hero-grid {
+  min-height: min(790px, calc(100svh - 76px));
+  grid-template-columns: minmax(0, 1.08fr) minmax(310px, .92fr);
+  grid-template-areas: "visual copy";
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(42px, 6vw, 78px) 0;
+}
+
+.hero-showcase .hero-visual { grid-area: visual; min-height: 500px; isolation: isolate; }
+.hero-showcase .hero-copy { grid-area: copy; position: relative; z-index: 5; max-width: 540px; }
+.hero-showcase .hero-copy .eyebrow { margin-bottom: 18px; color: #68d8ec; font-size: 11px; letter-spacing: 1.8px; }
+.hero-showcase .hero-copy h1 { max-width: 9ch; margin: 0 0 22px; color: #f7f9fd; font-size: clamp(48px, 5.8vw, 76px); line-height: 1.08; letter-spacing: -1.6px; }
+.hero-showcase .hero-copy h1 span { color: #8ce7f2; background: none; -webkit-text-fill-color: currentColor; }
+.hero-showcase .hero-text { max-width: 42ch; margin-bottom: 32px; color: #aebdd0; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.75; }
+.hero-showcase .btn.primary { color: #071326; background: #ffbd4a; box-shadow: 0 5px 0 #b56b19; }
+.hero-showcase .btn.primary:hover { background: #ffd273; box-shadow: 0 4px 0 #b56b19; }
+.hero-showcase .btn.secondary { color: #edf6ff; background: rgba(255,255,255,.045); border: 1px solid rgba(189, 213, 234, .38); }
+.hero-showcase .btn.secondary:hover { color: #fff; background: rgba(82, 164, 202, .16); border-color: rgba(134, 224, 241, .65); }
+
+.hero-showcase .hero-visual::before {
+  inset: 6% 4%;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 53% 48%, rgba(17, 124, 174, .26), rgba(8, 46, 78, .1) 35%, transparent 70%);
+  opacity: 1;
+  filter: blur(8px);
+  animation: none;
+  -webkit-mask: none;
+  mask: none;
+  z-index: 0;
+}
+
+.hero-showcase .hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 18% 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(31, 102, 159, .25), transparent 68%);
+  filter: blur(28px);
+}
+
+.hero-showcase .orbit { z-index: 1; width: min(88%, 440px); height: 68%; border-color: rgba(87, 208, 235, .2); box-shadow: 0 0 24px rgba(40, 158, 207, .07); }
+.hero-showcase .orbit-one { transform: rotate(-25deg); animation: chemOrbitA 18s ease-in-out infinite; }
+.hero-showcase .orbit-two { width: min(70%, 350px); height: 54%; border-color: rgba(255, 175, 65, .26); transform: rotate(32deg); animation: chemOrbitB 15s ease-in-out infinite; }
+
+.hero-light-streak {
+  position: absolute;
+  z-index: 1;
+  left: -16%;
+  width: 132%;
+  height: 18px;
+  pointer-events: none;
+  opacity: .76;
+  filter: blur(7px);
+  transform: rotate(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(32, 172, 240, .18) 17%, rgba(73, 197, 245, .92) 30%, rgba(255, 173, 64, .84) 50%, rgba(22, 112, 190, .28) 73%, transparent);
+  animation: chemStreak 7s ease-in-out infinite;
+}
+
+.hero-light-streak-blue { top: 34%; }
+.hero-light-streak-amber { top: 68%; height: 11px; opacity: .58; transform: rotate(17deg); animation-delay: -3.5s; }
+
+.glass-vial {
+  position: absolute;
+  z-index: 3;
+  top: 10%;
+  width: 78px;
+  height: 310px;
+  overflow: visible;
+  border: 1px solid rgba(177, 229, 255, .58);
+  border-radius: 42px;
+  background: linear-gradient(90deg, rgba(35, 91, 135, .24), rgba(188, 232, 255, .56) 28%, rgba(28, 73, 111, .48) 41%, rgba(2, 18, 39, .78) 69%, rgba(53, 161, 211, .42));
+  box-shadow: inset 8px 0 13px rgba(176, 228, 255, .24), inset -8px 0 12px rgba(28, 175, 236, .15), 0 0 28px rgba(43, 164, 219, .24);
+  transform-origin: center;
+}
+
+.glass-vial::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -16px;
+  height: 28px;
+  border: 2px solid rgba(182, 230, 255, .8);
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(255,255,255,.13), rgba(42,153,209,.2));
+  box-shadow: 0 0 13px rgba(49, 179, 227, .28);
+}
+
+.glass-vial::after {
+  content: "";
+  position: absolute;
+  inset: 10px auto 10px 12px;
+  width: 7px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.04));
+  opacity: .5;
+}
+
+.glass-vial-main { left: 51%; transform: rotate(-27deg); animation: chemVialFloat 7s ease-in-out infinite; }
+.glass-vial-secondary { left: 16%; top: 37%; width: 54px; height: 228px; opacity: .72; transform: rotate(41deg); animation: chemVialFloat 8s -2s ease-in-out infinite; }
+.glass-vial-liquid { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 9px; height: 44%; border-radius: 0 0 34px 34px; background: linear-gradient(90deg, rgba(14, 129, 197, .62), rgba(71, 208, 239, .65) 40%, rgba(4, 51, 96, .45)); box-shadow: inset 0 9px 13px rgba(138, 235, 255, .22), 0 0 23px rgba(23, 172, 234, .2); }
+.glass-vial-ring { position: absolute; z-index: 2; top: 23%; left: -13px; width: calc(100% + 26px); height: 34px; border: 3px solid #ffb83e; border-radius: 50%; box-shadow: 0 0 10px #ff9f27, inset 0 0 7px rgba(255, 169, 43, .62); }
+.glass-vial-glint { position: absolute; z-index: 4; top: 20%; left: -8px; width: calc(100% + 16px); height: 42px; border: 2px solid rgba(255, 207, 79, .68); border-radius: 50%; filter: drop-shadow(0 0 8px rgba(255, 175, 53, .86)); }
+
+.hero-showcase .molecule { z-index: 5; width: 92px; height: 92px; border: 1px solid rgba(167, 231, 255, .54); background: rgba(8, 31, 53, .78); box-shadow: 0 0 32px rgba(39, 183, 225, .2), inset 0 0 18px rgba(120, 220, 248, .12); backdrop-filter: blur(8px); animation: chemOrbFloat 5s ease-in-out infinite; }
+.hero-showcase .molecule img { width: 52px; height: 52px; filter: drop-shadow(0 0 8px rgba(87, 213, 239, .35)); }
+.hero-showcase .bubble { z-index: 6; width: 44px; height: 44px; border: 1px solid rgba(119, 220, 244, .65); color: #c9f8ff; background: rgba(4, 19, 39, .78); box-shadow: 0 0 20px rgba(39, 181, 227, .2); animation: chemOrbFloat 4.7s ease-in-out infinite; }
+.hero-showcase .bubble-a { top: 15%; right: 13%; }
+.hero-showcase .bubble-b { bottom: 18%; left: 15%; animation-delay: -1.8s; }
+.hero-showcase .bubble-c { right: 13%; bottom: 24%; border-color: rgba(255, 182, 64, .72); color: #ffdc96; animation-delay: -2.6s; }
+
+@keyframes chemOrbitA { 0%, 100% { transform: rotate(-25deg) scale(1); } 50% { transform: rotate(-19deg) scale(1.035); } }
+@keyframes chemOrbitB { 0%, 100% { transform: rotate(32deg) scale(1); } 50% { transform: rotate(24deg) scale(.96); } }
+@keyframes chemVialFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -13px; } }
+@keyframes chemOrbFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes chemStreak { 0%, 100% { opacity: .42; } 50% { opacity: .82; } }
+
+@media (max-width: 900px) {
+  .hero-showcase { min-height: auto; }
+  .hero-showcase .hero-grid { min-height: auto; grid-template-columns: 1fr; grid-template-areas: "copy" "visual"; gap: 6px; padding: 64px 0 28px; }
+  .hero-showcase .hero-copy { max-width: 620px; }
+  .hero-showcase .hero-visual { min-height: 390px; }
+}
+
+@media (max-width: 600px) {
+  .site-header .nav-links { border-color: rgba(130, 201, 231, .3); background: rgba(5, 17, 36, .98); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); }
+  .site-header .nav-links a { color: #e7f1fa; }
+  .site-header .nav-links a.active { color: #86e5f3; }
+  .site-header .nav-links a.active::after { background: #61d8eb; }
+  .hero-showcase .hero-grid { padding: 54px 0 16px; }
+  .hero-showcase .hero-copy h1 { max-width: 10ch; font-size: clamp(44px, 12vw, 60px); }
+  .hero-showcase .hero-text { font-size: 15px; }
+  .hero-showcase .hero-visual { min-height: 300px; }
+  .glass-vial-main { top: 10%; height: 220px; width: 58px; }
+  .glass-vial-secondary { top: 35%; height: 170px; width: 43px; }
+  .glass-vial-ring { height: 26px; border-width: 2px; }
+  .hero-showcase .molecule { width: 76px; height: 76px; }
+  .hero-showcase .molecule img { width: 44px; height: 44px; }
+  .hero-showcase .bubble { width: 38px; height: 38px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase .orbit-one,
+  .hero-showcase .orbit-two,
+  .hero-showcase .molecule,
+  .hero-showcase .bubble,
+  .glass-vial,
+  .hero-light-streak { animation: none !important; }
+}
+
 @keyframes pageEnterRight {
   from {
     opacity: 0;
