@@ -2162,6 +2162,368 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
   }
 }
 
+/* --------- Элементтерді қосу: виртуалды зертхана сахнасы --------- */
+.inner-page .reaction-mixer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  border: 1px solid rgba(109, 204, 228, .22);
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(24, 101, 145, .26), transparent 46%),
+    linear-gradient(145deg, #0b1d37, #071528 78%);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .3), inset 0 1px rgba(214, 243, 255, .04);
+}
+.inner-page .mixer-header {
+  padding: 24px 26px 8px;
+  background: transparent;
+}
+.inner-page .mixer-header h3 { margin-bottom: 0; color: #f2f8ff; }
+.inner-page .mixer-header .eyebrow { margin-bottom: 6px; color: #71dce9; }
+.inner-page .mixer-reset { min-height: 42px; padding-inline: 14px; }
+.inner-page .mixer-grid {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 270px minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: center;
+  margin: 0 18px 18px;
+  padding: 20px;
+  overflow: visible;
+  border: 1px solid rgba(133, 198, 225, .18);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(59, 161, 193, .13), transparent 27%),
+    rgba(4, 16, 33, .58);
+}
+.inner-page .mixer-shelf,
+.inner-page .mixer-result {
+  min-width: 0;
+  min-height: 232px;
+  padding: 17px;
+  border: 1px solid rgba(129, 185, 219, .22);
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(18, 43, 75, .92), rgba(9, 26, 49, .92));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+}
+.mixer-step-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #9fb8d0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+.mixer-step-caption span:first-child {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(112, 219, 232, .65);
+  border-radius: 50%;
+  background: rgba(38, 152, 180, .18);
+  color: #8beaf2;
+}
+.inner-page .mixer-shelf h4,
+.inner-page .mixer-result h4 { margin: 0 0 10px; color: #eef6ff; font-size: 16px; }
+.mixer-tube-rack {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin: 12px 0 14px;
+  padding: 0 8px 8px;
+  border-bottom: 3px solid rgba(170, 202, 224, .42);
+}
+.mixer-tube {
+  width: 27px;
+  height: 55px;
+  position: relative;
+  display: grid;
+  place-items: start center;
+  padding-top: 4px;
+  border: 1px solid rgba(223, 242, 255, .68);
+  border-top: 4px solid rgba(236, 247, 255, .88);
+  border-radius: 4px 4px 10px 10px;
+  color: #f6fbff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .6);
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(85, 189, 219, .08));
+}
+.mixer-tube::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  height: 22px;
+  border-radius: 2px 2px 7px 7px;
+  opacity: .86;
+  background: var(--tube-color, #49b9d1);
+  box-shadow: 0 0 12px var(--tube-color, #49b9d1);
+}
+.tube-h { --tube-color: #39b8d7; }
+.tube-o { --tube-color: #e87964; }
+.tube-na { --tube-color: #58c7a2; }
+.tube-cl { --tube-color: #e8b54d; }
+.inner-page .mixer-symbols { min-height: 42px; align-items: center; gap: 7px; }
+.inner-page .mixer-element-chip {
+  min-width: 37px;
+  height: 37px;
+  border: 1.5px solid color-mix(in srgb, var(--atom-color, #7bd7e7), white 48%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, color-mix(in srgb, var(--atom-color, #7bd7e7), white 25%), #102440 72%);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 0 13px color-mix(in srgb, var(--atom-color, #7bd7e7), transparent 55%);
+  animation: mixerAtomEnter .32s cubic-bezier(.2,.75,.2,1) both;
+}
+.inner-page .mixer-empty { color: #849ab3; font-size: 12px; }
+.inner-page .mixer-hint { margin: 10px 0 0; color: #9fb2c8; font-size: 12px; line-height: 1.55; }
+.inner-page .mixer-flask-wrap {
+  min-height: 270px;
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid rgba(119, 207, 230, .13);
+  border-radius: 50% 50% 18px 18px;
+  background: radial-gradient(ellipse at 50% 68%, rgba(34, 151, 192, .13), transparent 63%);
+}
+.mixer-molecule-art {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: min(100%, 260px);
+  height: 128px;
+  overflow: visible;
+  filter: drop-shadow(0 5px 14px rgba(39, 159, 199, .18));
+  transform: translateX(-50%);
+  animation: mixerMoleculeFloat 5.4s ease-in-out infinite;
+}
+.mixer-molecule-art text {
+  fill: #071326;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+}
+.inner-page .mixer-flask {
+  position: absolute;
+  z-index: 4;
+  bottom: 10px;
+  left: 50%;
+  width: 136px;
+  height: 164px;
+  display: block;
+  overflow: hidden;
+  border: 3px solid rgba(217, 241, 255, .92);
+  border-top: 0;
+  border-radius: 15px 15px 48px 48px;
+  background: linear-gradient(95deg, rgba(67, 132, 167, .18), rgba(193, 236, 255, .12) 26%, rgba(18, 73, 108, .24) 60%, rgba(16, 53, 79, .34));
+  box-shadow: inset 8px 0 18px rgba(177, 234, 255, .12), inset -8px 0 18px rgba(29, 190, 224, .1), 0 0 26px var(--mixer-glow, rgba(31, 177, 214, .2));
+  transform: translateX(-50%);
+  backdrop-filter: blur(2px);
+}
+.inner-page .mixer-flask::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 45px;
+  right: 9px;
+  width: 7px;
+  height: 85px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), transparent);
+  pointer-events: none;
+}
+.inner-page .flask-neck {
+  z-index: 6;
+  top: -3px;
+  left: 50%;
+  width: 61px;
+  height: 49px;
+  border: 3px solid rgba(225, 245, 255, .95);
+  border-top: 0;
+  border-bottom: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,.14), rgba(36, 143, 183, .08));
+  transform: translateX(-50%);
+}
+.inner-page .flask-liquid {
+  position: absolute;
+  z-index: 2;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: auto;
+  height: 52%;
+  border-radius: 0 0 39px 39px;
+  opacity: .9;
+  background: linear-gradient(180deg, rgba(255,255,255,.46), var(--liquid, #42bed1) 24%, var(--liquid, #42bed1));
+  box-shadow: inset 0 10px 18px rgba(222, 250, 255, .22), 0 0 25px var(--liquid, #42bed1);
+  transition: height .4s cubic-bezier(.2,.8,.2,1), background .35s ease;
+}
+.inner-page .mixer-flask > strong {
+  position: absolute;
+  z-index: 7;
+  right: 5px;
+  bottom: 44%;
+  left: 5px;
+  overflow-wrap: anywhere;
+  color: #f8fdff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(4, 18, 36, .88);
+}
+.inner-page .flask-bubbles {
+  position: absolute;
+  z-index: 5;
+  inset: 30% 12% 8%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.inner-page .flask-bubbles i {
+  position: absolute;
+  bottom: -12px;
+  left: 20%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(232, 251, 255, .85);
+  border-radius: 50%;
+  background: rgba(214, 249, 255, .4);
+  opacity: 0;
+}
+.inner-page .flask-bubbles i:nth-child(2) { left: 42%; width: 5px; height: 5px; }
+.inner-page .flask-bubbles i:nth-child(3) { left: 66%; width: 10px; height: 10px; }
+.inner-page .flask-bubbles i:nth-child(4) { left: 82%; width: 6px; height: 6px; }
+.inner-page .mixer-flask.active .flask-bubbles i { animation: mixerBubbleUp 1.6s ease-in infinite; }
+.inner-page .mixer-flask.active .flask-bubbles i:nth-child(2) { animation-delay: .32s; }
+.inner-page .mixer-flask.active .flask-bubbles i:nth-child(3) { animation-delay: .7s; }
+.inner-page .mixer-flask.active .flask-bubbles i:nth-child(4) { animation-delay: 1s; }
+.inner-page .flask-glow {
+  position: absolute;
+  z-index: 1;
+  bottom: -3px;
+  left: 50%;
+  width: 180px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--mixer-glow, rgba(31, 177, 214, .18));
+  filter: blur(16px);
+  transform: translateX(-50%);
+  transition: background .35s ease, opacity .3s ease;
+}
+.mixer-effects {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.mixer-effects i {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 246, 209, .8);
+  border-radius: 50%;
+  background: var(--particle-color, #ffc65a);
+  box-shadow: 0 0 16px var(--particle-color, #ffc65a);
+  opacity: 0;
+}
+.mixer-effects i:nth-child(1) { --burst-x: -102px; --burst-y: -88px; --particle-color: #ffbd4a; }
+.mixer-effects i:nth-child(2) { --burst-x: -39px; --burst-y: -117px; --particle-color: #67e4ef; animation-delay: 35ms; }
+.mixer-effects i:nth-child(3) { --burst-x: 49px; --burst-y: -110px; --particle-color: #ff784f; animation-delay: 70ms; }
+.mixer-effects i:nth-child(4) { --burst-x: 108px; --burst-y: -62px; --particle-color: #ffd872; animation-delay: 100ms; }
+.mixer-effects i:nth-child(5) { --burst-x: 116px; --burst-y: 20px; --particle-color: #6ad8eb; animation-delay: 135ms; }
+.mixer-effects i:nth-child(6) { --burst-x: 70px; --burst-y: 88px; --particle-color: #ff9856; animation-delay: 170ms; }
+.mixer-effects i:nth-child(7) { --burst-x: -16px; --burst-y: 112px; --particle-color: #ffe07a; animation-delay: 205ms; }
+.mixer-effects i:nth-child(8) { --burst-x: -90px; --burst-y: 73px; --particle-color: #71e6ee; animation-delay: 240ms; }
+.mixer-effects i:nth-child(9) { --burst-x: -122px; --burst-y: -7px; --particle-color: #ff744e; animation-delay: 275ms; }
+.mixer-effects i:nth-child(10) { --burst-x: -61px; --burst-y: -54px; --particle-color: #92f0da; animation-delay: 310ms; width: 6px; height: 6px; }
+.mixer-effects i:nth-child(11) { --burst-x: 38px; --burst-y: -57px; --particle-color: #ffd872; animation-delay: 345ms; width: 6px; height: 6px; }
+.mixer-effects i:nth-child(12) { --burst-x: 65px; --burst-y: 39px; --particle-color: #e994ff; animation-delay: 380ms; width: 6px; height: 6px; }
+.inner-page .mixer-flask-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 60%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d9 0 5%, #ffcf66 18%, rgba(255, 129, 61, .7) 42%, transparent 73%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.2);
+}
+.inner-page .mixer-flask-wrap.effect-explosion::before { animation: mixerFlash .85s ease-out both; }
+.inner-page .mixer-flask-wrap.effect-explosion .mixer-effects { opacity: 1; }
+.inner-page .mixer-flask-wrap.effect-explosion .mixer-effects i { animation: mixerBurst .9s cubic-bezier(.16,.8,.22,1) both; }
+.inner-page .mixer-flask-wrap.is-reacting .mixer-molecule-art { animation: mixerMoleculeReact .85s cubic-bezier(.18,.8,.22,1) both; }
+.inner-page .mixer-flask.react { animation: mixerFlaskReact .72s cubic-bezier(.2,.75,.2,1) both; }
+.inner-page .mixer-flask.effect-explosion {
+  border-color: #ffe1a0;
+  box-shadow: inset 8px 0 18px rgba(255, 246, 210, .2), 0 0 34px rgba(255, 166, 68, .72), 0 0 70px rgba(255, 110, 49, .34);
+}
+.inner-page .mixer-flask.effect-explosion .flask-liquid {
+  height: 66%;
+  background: linear-gradient(180deg, #fff3ba, #ffbf4e 27%, #f77940 78%, #c94739);
+  animation: mixerLiquidBurst .78s ease-out both;
+}
+.inner-page .mixer-flask.effect-explosion .flask-bubbles i { animation-duration: .68s; border-color: #fff5c7; background: #fff2b1; }
+.inner-page .mixer-result { position: relative; overflow: hidden; }
+.inner-page .mixer-result > span { display: inline-block; margin: 2px 0 9px; color: #78ddec; font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+.inner-page .mixer-result h4 { font-size: 17px; line-height: 1.35; }
+.inner-page .mixer-result p { margin: 0; color: #aebfd2; font-size: 12px; line-height: 1.6; }
+.inner-page .reaction-mixer.has-reaction .mixer-result { border-color: rgba(255, 192, 91, .45); box-shadow: 0 0 25px rgba(255, 156, 59, .1), inset 0 0 20px rgba(255, 193, 100, .04); }
+.inner-page .reaction-mixer.has-reaction .mixer-result > span { color: #ffd17b; }
+.inner-page .reaction-mixer.has-reaction .mixer-result h4 { color: #fff3d5; }
+
+@keyframes mixerMoleculeFloat { 50% { translate: 0 -5px; } }
+@keyframes mixerMoleculeReact { 0% { transform: translateX(-50%) translateY(0) scale(1); } 35% { transform: translateX(-50%) translateY(48px) scale(.74); filter: brightness(1.45); } 100% { transform: translateX(-50%) translateY(20px) scale(.84); opacity: .72; } }
+@keyframes mixerAtomEnter { from { opacity: 0; transform: translateY(8px) scale(.65); } }
+@keyframes mixerBubbleUp { 0% { opacity: 0; transform: translateY(0) scale(.55); } 20% { opacity: .85; } 100% { opacity: 0; transform: translateY(-72px) scale(1.15); } }
+@keyframes mixerFlash { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); } 20% { opacity: .96; transform: translate(-50%, -50%) scale(3.3); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(5.5); } }
+@keyframes mixerBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.25); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(.12) rotate(130deg); } }
+@keyframes mixerFlaskReact { 0%, 100% { transform: translateX(-50%) rotate(0); } 18% { transform: translateX(calc(-50% - 5px)) rotate(-5deg); } 36% { transform: translateX(calc(-50% + 5px)) rotate(5deg); } 54% { transform: translateX(calc(-50% - 3px)) rotate(-3deg); } 72% { transform: translateX(calc(-50% + 2px)) rotate(2deg); } }
+@keyframes mixerLiquidBurst { 0% { transform: scaleY(.55); } 36% { transform: scaleY(1.28); } 68% { transform: scaleY(.94); } 100% { transform: scaleY(1); } }
+@media (max-width: 900px) {
+  .inner-page .theory-content,
+  .inner-page .theory-block,
+  .inner-page .element-lab,
+  .inner-page .molecule-builder,
+  .inner-page .reaction-mixer { min-width: 0; max-width: 100%; }
+  .inner-page .periodic-scroll { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; }
+  .inner-page .mixer-grid { grid-template-columns: minmax(0, 1fr); }
+  .inner-page .mixer-flask-wrap { min-height: 278px; }
+  .inner-page .mixer-molecule-art { width: min(100%, 280px); }
+  .inner-page .mixer-shelf,
+  .inner-page .mixer-result { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .inner-page .mixer-header { padding: 19px 18px 8px; }
+  .inner-page .mixer-grid { margin: 0 10px 10px; padding: 12px; gap: 12px; }
+  .inner-page .mixer-shelf,
+  .inner-page .mixer-result { padding: 15px; }
+  .inner-page .mixer-flask-wrap { min-height: 258px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mixer-molecule-art,
+  .mixer-flask-wrap.is-reacting .mixer-molecule-art,
+  .mixer-flask.react,
+  .mixer-flask-wrap.effect-explosion::before,
+  .mixer-flask-wrap.effect-explosion .mixer-effects i,
+  .mixer-flask.active .flask-bubbles i,
+  .mixer-element-chip,
+  .mixer-flask.effect-explosion .flask-liquid { animation: none !important; }
+}
+
 /* Кинематографиялық химия зертханасы — басты бет */
 .site-header {
   background: rgba(4, 13, 28, .96);

@@ -176,6 +176,7 @@ if (periodicTable) {
   const addToMixerButton = document.querySelector("#mixer-add-selected");
   const mixerSymbols = document.querySelector("#mixer-symbols");
   const mixerFlask = document.querySelector("#mixer-flask");
+  const mixerScene = document.querySelector("#mixer-scene");
   const mixerReset = document.querySelector("#mixer-reset");
   const mixerResultLabel = document.querySelector("#mixer-result-label");
   const mixerResultName = document.querySelector("#mixer-result-name");
@@ -185,7 +186,7 @@ if (periodicTable) {
   if (addToMixerButton && mixerSymbols) {
     const mixerElements = [];
     const recipes = [
-      { symbols: ["H","H","H","H","O","O"], formula: "2H₂ + O₂", name: "Жарылғыш реакция", info: "Виртуалды тәжірибе: сутек пен оттегінің қоспасы жарық, діріл және булануды бейнелейді.", color: "#ffb84d", effect: "explosion" },
+      { symbols: ["H","H","H","H","O","O"], formula: "2H₂ + O₂ → 2H₂O", name: "Су түзілгенде энергия бөлінеді", info: "Виртуалды көрініс: жарқыл мен бөлшектер энергия бөлінуін бейнелейді. Бұл анимация ғана, нақты тәжірибе емес.", color: "#ffb84d", effect: "explosion" },
       { symbols: ["H","H","O"], formula: "H₂O", name: "Су", info: "Сутегі мен оттегі бірігіп, суды түзеді.", color: "#55c7f3" },
       { symbols: ["H","H","H","H","C"], formula: "CH₄", name: "Метан", info: "Бір көміртек және төрт сутегі атомы метан молекуласын құрайды.", color: "#75dbc7", effect: "flame" },
       { symbols: ["H","H","Cl","Cl"], formula: "H₂Cl₂", name: "Тұз қышқылы молекулалық қоспа", info: "Сутегі мен хлор атомдары химиялық реакцияға ұшырауы мүмкін.", color: "#b4c5e8" },
@@ -221,6 +222,8 @@ if (periodicTable) {
           const chip = document.createElement("span");
           chip.className = "mixer-element-chip";
           chip.textContent = item.symbol;
+          chip.dataset.symbol = item.symbol;
+          chip.style.setProperty("--atom-color", item.color || "#7bd7e7");
           chip.title = item.name;
           mixerSymbols.append(chip);
         });
@@ -229,11 +232,18 @@ if (periodicTable) {
       const recipe = recipes.find((item) => recipeKey(item.symbols) === countsKey(mixerElements.map((item) => item.symbol)));
       mixerFlask.classList.toggle("active", mixerElements.length > 0);
       mixerFlask.classList.remove("react", "effect-explosion", "effect-flame", "effect-gas", "effect-smoke", "effect-glow", "effect-precipitate");
+      mixerScene?.classList.remove("is-reacting", "effect-explosion", "effect-flame", "effect-gas", "effect-smoke", "effect-glow", "effect-precipitate");
+      mixerFlask.closest(".reaction-mixer")?.classList.remove("has-reaction");
       void mixerFlask.offsetWidth;
 
       if (recipe) {
         mixerFlask.classList.add("react", "active");
-        if (recipe.effect) mixerFlask.classList.add(`effect-${recipe.effect}`);
+        mixerScene?.classList.add("is-reacting");
+        mixerFlask.closest(".reaction-mixer")?.classList.add("has-reaction");
+        if (recipe.effect) {
+          mixerFlask.classList.add(`effect-${recipe.effect}`);
+          mixerScene?.classList.add(`effect-${recipe.effect}`);
+        }
         mixerFlask.style.setProperty("--liquid", recipe.color);
         mixerFlask.parentElement.style.setProperty("--mixer-glow", `${recipe.color}55`);
         mixerResultLabel.textContent = "Жаңа зат түзіледі";
@@ -266,7 +276,8 @@ if (periodicTable) {
       }
       mixerElements.push({
         symbol: selectedElement.dataset.symbol,
-        name: selectedElement.dataset.name
+        name: selectedElement.dataset.name,
+        color: ({ H: "#76a9ff", O: "#42d4b0", C: "#f1b94e", N: "#5dd2ed", Na: "#af91ff", Cl: "#85d77e", Mg: "#e2d18b", Fe: "#e58c64", S: "#f4d36f", K: "#de84a2", Ca: "#b8c8ea", Cu: "#e38a62" })[selectedElement.dataset.symbol] || selectedElement.dataset.color
       });
       renderMixer();
     });

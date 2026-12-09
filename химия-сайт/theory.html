@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Теория — Химия LAB</title>
-  <link rel="stylesheet" href="css/style.css?v=20261209-pages">
+  <link rel="stylesheet" href="css/style.css?v=20261209-reaction">
 </head>
 <body class="inner-page">
   <header class="site-header"><nav class="nav container" aria-label="Негізгі мәзір">
@@ -92,25 +92,42 @@
               <button class="mixer-reset" id="mixer-reset" type="button">Тазалау ↻</button>
             </div>
             <div class="mixer-grid">
-              <div class="mixer-shelf" aria-label="Қосылған элементтер">
-                <p>Колбаға қосылғаны</p>
+              <div class="mixer-shelf" aria-label="Қосылған атомдар">
+                <div class="mixer-step-caption"><span>01</span><span>АТОМДАР</span></div>
+                <h4>Колбаға қосылғаны</h4>
+                <div class="mixer-tube-rack" aria-hidden="true">
+                  <span class="mixer-tube tube-h">H</span>
+                  <span class="mixer-tube tube-o">O</span>
+                  <span class="mixer-tube tube-na">Na</span>
+                  <span class="mixer-tube tube-cl">Cl</span>
+                </div>
                 <div class="mixer-symbols" id="mixer-symbols">
                   <span class="mixer-empty">Әлі бос</span>
                 </div>
+                <p class="mixer-hint">Периодтық кестеден элемент таңдап, «Колбаға қосу» батырмасын бас.</p>
               </div>
-              <div class="mixer-flask-wrap">
+              <div class="mixer-flask-wrap" id="mixer-scene">
+                <svg class="mixer-molecule-art" viewBox="0 0 280 124" aria-hidden="true">
+                  <path d="M48 67 108 45 163 74 224 38M108 45 105 14M163 74 166 112" fill="none" stroke="rgba(174,211,235,.62)" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="48" cy="67" r="17" fill="#22a8c1"/><text x="48" y="72" text-anchor="middle">H</text>
+                  <circle cx="108" cy="45" r="20" fill="#ee765d"/><text x="108" y="50" text-anchor="middle">O</text>
+                  <circle cx="163" cy="74" r="21" fill="#55b998"/><text x="163" y="79" text-anchor="middle">Na</text>
+                  <circle cx="224" cy="38" r="17" fill="#efb745"/><text x="224" y="43" text-anchor="middle">Cl</text>
+                  <circle cx="105" cy="14" r="9" fill="#e7ecf4"/><circle cx="166" cy="112" r="9" fill="#e7ecf4"/>
+                </svg>
+                <div class="mixer-effects" id="mixer-effects" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
                 <div class="mixer-flask" id="mixer-flask" aria-live="polite">
                   <span class="flask-neck"></span>
                   <div class="flask-liquid"></div>
                   <div class="flask-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                  <div class="mixer-effects" id="mixer-effects" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
                   <strong id="mixer-result-symbol">?</strong>
                 </div>
                 <span class="flask-glow"></span>
               </div>
               <div class="mixer-result">
+                <div class="mixer-step-caption"><span>02</span><span>РЕАКЦИЯ</span></div>
                 <span id="mixer-result-label">Қоспа дайын емес</span>
                 <h4 id="mixer-result-name">Элементтерді біртіндеп қосыңыз</h4>
                 <p id="mixer-result-info">Периодтық кестеден элемент таңдап, «Колбаға қосу» батырмасын басыңыз.</p>
