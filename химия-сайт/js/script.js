@@ -331,7 +331,7 @@ if (moleculeCanvas) {
     if (!moleculeAtoms.length) {
       const placeholder = document.createElement("span");
       placeholder.className = "molecule-placeholder";
-      placeholder.textContent = "Атомдарды мына жерге сүйреңіз";
+      placeholder.textContent = "Атомды басыңыз немесе сүйреңіз";
       moleculeCanvas.append(placeholder);
       moleculeResult.querySelector("strong").textContent = "Әлі молекула жоқ";
       moleculeResult.querySelector("p").textContent = "Атомдарды дұрыс ретпен қосып, молекула табыңыз.";
@@ -593,7 +593,8 @@ if (quizGame) {
     nextButton.hidden = true;
     if (score > best) {
       best = score;
-      localStorage.setItem("chemistry-quiz-best", String(best));
+      localStorage.setItem(levels[activeDifficulty].bestKey, String(best));
+      if (activeDifficulty === "easy") localStorage.setItem("chemistry-quiz-best", String(best));
       bestLabel.textContent = best;
       resultLabel.textContent = "Жаңа жеке рекорд! 🥇 " + resultLabel.textContent;
     }
@@ -604,6 +605,140 @@ if (quizGame) {
     else { current++; renderQuestion(); }
   });
   startQuiz();
+}
+
+const balanceTrainer = document.querySelector("#balance-trainer");
+if (balanceTrainer) {
+  const tasks = [
+    { left: ["H2", "O2"], right: ["H2O"], hints: ["Өнім жағында бір H₂O молекуласында бір O атомы бар.", "Алдымен O₂ мен H₂O алдындағы сандарды, содан кейін H₂ санын теңестір."] },
+    { left: ["N2", "H2"], right: ["NH3"], hints: ["N₂ сол жақта екі азот атомын береді.", "NH₃ алдындағы коэффициентті 2 етіп көріп, сутекті содан кейін теңестір."] },
+    { left: ["Fe", "O2"], right: ["Fe2O3"], hints: ["Fe₂O₃ формуласында 2 Fe және 3 O атомы бар.", "Оттек атомдарын 6-ға келтіріп, қалған коэффициенттерді тап."] },
+    { left: ["Al", "O2"], right: ["Al2O3"], hints: ["Al₂O₃ құрамындағы оттек санын жұп қыл.", "Екі Al₂O₃ үшін 6 O атомы керек; сол жақтағы O₂ санын есепте."] },
+    { left: ["HCl", "NaOH"], right: ["NaCl", "H2O"], hints: ["Әр жақтағы Na мен Cl атомдарынан баста.", "Бұл теңдеуде барлық заттың алдындағы ең кіші коэффициент 1 болады."] },
+    { left: ["Na", "Cl2"], right: ["NaCl"], hints: ["Cl₂ молекуласында екі хлор атомы бар.", "NaCl алдына 2 қойып, натрий атомдарын теңестір."] }
+  ];
+  const equation = document.querySelector("#balance-equation");
+  const progress = document.querySelector("#balance-progress");
+  const feedback = document.querySelector("#balance-feedback");
+  const hint = document.querySelector("#balance-hint");
+  const checkButton = document.querySelector("#balance-check");
+  const hintButton = document.querySelector("#balance-hint-button");
+  const nextButton = document.querySelector("#balance-next");
+  let taskIndex = 0;
+  let hintIndex = 0;
+
+  const buildSide = (formulas, startIndex) => {
+    const side = document.createElement("div");
+    side.className = "balance-side";
+    formulas.forEach((formula, index) => {
+      if (index) {
+        const plus = document.createElement("span");
+        plus.className = "balance-plus";
+        plus.textContent = "+";
+        side.append(plus);
+      }
+      const term = document.createElement("label");
+      term.className = "balance-term";
+      const coefficient = document.createElement("input");
+      coefficient.className = "balance-coefficient";
+      coefficient.type = "number";
+      coefficient.inputMode = "numeric";
+      coefficient.min = "1";
+      coefficient.max = "10";
+      coefficient.step = "1";
+      coefficient.value = "1";
+      coefficient.dataset.termIndex = String(startIndex + index);
+      coefficient.setAttribute("aria-label", `${formula} алдындағы коэффициент`);
+      const formulaLabel = document.createElement("span");
+      formulaLabel.className = "balance-formula";
+      formulaLabel.innerHTML = formula.replace(/(\d+)/g, "<sub>$1</sub>");
+      term.append(coefficient, formulaLabel);
+      side.append(term);
+    });
+    return side;
+  };
+
+  const renderTask = () => {
+    const task = tasks[taskIndex];
+    const arrow = document.createElement("span");
+    arrow.className = "balance-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    equation.replaceChildren(buildSide(task.left, 0), arrow, buildSide(task.right, task.left.length));
+    equation.setAttribute("aria-label", `${task.left.join(" плюс ")} өнімдері ${task.right.join(" және ")}`);
+    progress.textContent = `${taskIndex + 1} / ${tasks.length}`;
+    feedback.textContent = "Коэффициенттерді енгізіп, жауабыңды тексер.";
+    feedback.className = "balance-feedback";
+    hint.textContent = "";
+    hint.hidden = true;
+    hintIndex = 0;
+    nextButton.hidden = true;
+    nextButton.textContent = taskIndex === tasks.length - 1 ? "Қайта бастау ↻" : "Келесі теңдеу →";
+  };
+
+  const showHint = () => {
+    const hints = tasks[taskIndex].hints;
+    hint.textContent = hintIndex < hints.length ? `Ишара: ${hints[hintIndex++]}` : "Ишараның бәрі көрсетілді. Әр элементтің атомын екі жақтан қайта сана.";
+    hint.hidden = false;
+  };
+
+  const readAtomCounts = (formulas, coefficients) => {
+    const counts = Object.create(null);
+    formulas.forEach((formula, index) => {
+      for (const match of formula.matchAll(/([A-Z][a-z]?)(\d*)/g)) {
+        const symbol = match[1];
+        const quantity = Number(match[2] || 1) * coefficients[index];
+        counts[symbol] = (counts[symbol] || 0) + quantity;
+      }
+    });
+    return counts;
+  };
+
+  const gcd = (first, second) => {
+    while (second) [first, second] = [second, first % second];
+    return first;
+  };
+
+  checkButton.addEventListener("click", () => {
+    const task = tasks[taskIndex];
+    const inputs = [...equation.querySelectorAll(".balance-coefficient")];
+    const coefficients = inputs.map((input) => input.valueAsNumber);
+    if (coefficients.some((value) => !Number.isInteger(value) || value < 1 || value > 10)) {
+      feedback.textContent = "Әр коэффициентті 1 мен 10 аралығындағы бүтін сан етіп енгіз.";
+      feedback.className = "balance-feedback is-incorrect";
+      return;
+    }
+
+    const leftCounts = readAtomCounts(task.left, coefficients.slice(0, task.left.length));
+    const rightCounts = readAtomCounts(task.right, coefficients.slice(task.left.length));
+    const atoms = new Set([...Object.keys(leftCounts), ...Object.keys(rightCounts)]);
+    const balanced = [...atoms].every((atom) => leftCounts[atom] === rightCounts[atom]);
+    if (!balanced) {
+      feedback.textContent = "Әзірше тең емес. Әр заттағы атомдарды екі жақтан салыстыр.";
+      feedback.className = "balance-feedback is-incorrect";
+      showHint();
+      return;
+    }
+
+    const commonFactor = coefficients.reduce((factor, value) => gcd(factor, value));
+    if (commonFactor > 1) {
+      feedback.textContent = `Атом саны тең, бірақ коэффициенттерді ең кіші сандарға келтір. Барлығын ${commonFactor}-ге бөл.`;
+      feedback.className = "balance-feedback is-incorrect";
+      return;
+    }
+
+    inputs.forEach((input) => { input.disabled = true; });
+    feedback.textContent = "Дұрыс! Әр элемент атомының саны теңдеудің екі жағында да бірдей.";
+    feedback.className = "balance-feedback is-correct";
+    nextButton.hidden = false;
+  });
+
+  hintButton.addEventListener("click", showHint);
+  nextButton.addEventListener("click", () => {
+    taskIndex = taskIndex === tasks.length - 1 ? 0 : taskIndex + 1;
+    renderTask();
+  });
+  renderTask();
 }
 
 const simulatorRun = document.querySelector("#simulator-run");

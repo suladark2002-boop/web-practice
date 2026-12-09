@@ -2532,6 +2532,128 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
   .mixer-flask.effect-explosion .flask-liquid { animation: none !important; }
 }
 
+/* -------- Сөздік және теңдеу теңестіру тренажері -------- */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-top: 20px;
+}
+.inner-page .glossary-item {
+  overflow: hidden;
+  border: 1px solid rgba(120, 180, 218, .2);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(18, 43, 75, .85), rgba(8, 24, 45, .82));
+}
+.inner-page .glossary-item summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  color: #e8f4ff;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.inner-page .glossary-item summary::-webkit-details-marker { display: none; }
+.inner-page .glossary-item summary::after { content: "+"; color: #79deeb; font-size: 19px; line-height: 1; }
+.inner-page .glossary-item[open] summary::after { content: "−"; }
+.inner-page .glossary-item[open] summary { border-bottom: 1px solid rgba(120, 180, 218, .16); color: #8be7ef; }
+.inner-page .glossary-item p { margin: 0; padding: 13px 15px 16px; color: #b8cadd; font-size: 13px; line-height: 1.65; }
+.inner-page .glossary-item:focus-within { outline: 2px solid rgba(104, 215, 231, .62); outline-offset: 2px; }
+.balance-section { padding-top: 30px; }
+.balance-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.5vw, 30px);
+  border: 1px solid rgba(109, 204, 228, .24);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0, rgba(36, 116, 161, .2), transparent 60%), linear-gradient(145deg, #102442, #08172b);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .26), inset 0 1px rgba(255, 255, 255, .045);
+}
+.balance-card-meta { display: flex; justify-content: space-between; gap: 12px; color: #91aac5; font-size: 12px; font-weight: 700; }
+.balance-card-meta span:first-child { color: #82e1ea; font-family: var(--font-mono); }
+.balance-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 22px;
+  padding: 22px 16px;
+  border: 1px solid rgba(125, 184, 220, .18);
+  border-radius: 14px;
+  background: rgba(3, 14, 29, .48);
+}
+.balance-side { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; }
+.balance-term { display: inline-flex; align-items: center; gap: 5px; }
+.balance-coefficient {
+  width: 58px;
+  min-height: 48px;
+  padding: 6px;
+  border: 1px solid rgba(112, 207, 232, .42);
+  border-radius: 9px;
+  outline: none;
+  background: #07172b;
+  color: #f3fbff;
+  font: 800 18px var(--font-mono);
+  text-align: center;
+}
+.balance-coefficient:focus { border-color: #68d7e7; outline: 2px solid rgba(104, 215, 231, .32); outline-offset: 2px; }
+.balance-coefficient:disabled { opacity: .68; }
+.balance-formula { color: #f1f7ff; font-size: clamp(18px, 2.5vw, 23px); font-weight: 800; white-space: nowrap; }
+.balance-formula sub { position: relative; bottom: -.12em; font-size: .68em; }
+.balance-plus,
+.balance-arrow { color: #7ddde9; font-size: 22px; font-weight: 800; }
+.balance-arrow { font-size: 28px; }
+.balance-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.balance-actions button { min-height: 46px; }
+.balance-hint-button,
+.balance-next-button {
+  padding: 10px 15px;
+  border: 1px solid rgba(119, 188, 218, .38);
+  border-radius: 9px;
+  background: rgba(19, 50, 81, .88);
+  color: #e0f1ff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.balance-next-button { border-color: rgba(104, 215, 231, .52); color: #8be7ef; }
+.balance-hint,
+.balance-feedback { margin: 14px 0 0; padding: 12px 14px; border-radius: 9px; font-size: 13px; line-height: 1.55; }
+.balance-hint { border: 1px solid rgba(255, 198, 91, .28); background: rgba(88, 61, 23, .26); color: #ffda9a; }
+.balance-feedback { min-height: 46px; border: 1px solid rgba(120, 180, 218, .16); background: rgba(5, 20, 39, .48); color: #c1d1e2; }
+.balance-feedback.is-correct { border-color: rgba(91, 213, 174, .42); color: #91efd0; }
+.balance-feedback.is-incorrect { border-color: rgba(255, 183, 94, .35); color: #ffd090; }
+@media (max-width: 600px) {
+  .inner-page .theory-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
+  .inner-page .theory-nav strong { flex-basis: 100%; }
+  .inner-page .theory-nav a { flex: 1 1 auto; min-height: 42px; padding: 10px 9px; border: 1px solid rgba(120, 180, 218, .16); border-radius: 8px; text-align: center; }
+  .inner-page .periodic-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; font-size: 12px; }
+  .inner-page .element-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .inner-page .element-filter:last-child { grid-column: 1 / -1; }
+  .inner-page .periodic-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-inline: contain; scrollbar-width: thin; border: 1px solid rgba(120, 180, 218, .16); border-radius: 10px; }
+  .inner-page .series-row { min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .inner-page .series-table { -webkit-overflow-scrolling: touch; }
+  .inner-page .element-lab { gap: 14px; padding: 15px; }
+  .inner-page .atom-view { min-height: 190px; }
+  .inner-page .element-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inner-page .element-facts div:last-child { grid-column: 1 / -1; }
+  .inner-page .molecule-builder { padding: 17px; }
+  .inner-page .molecule-builder-heading { align-items: flex-start; flex-direction: column; }
+  .inner-page .atom-token { width: 50px; height: 50px; touch-action: manipulation; }
+  .inner-page .molecule-canvas { min-height: 160px; padding: 18px 12px; }
+  .inner-page .mixer-header { grid-template-columns: minmax(0, 1fr) auto; }
+  .balance-card-meta { align-items: flex-start; flex-direction: column; }
+  .balance-equation { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 18px 0; padding: 16px 10px; }
+  .balance-side { min-height: 48px; }
+  .balance-arrow { transform: rotate(90deg); justify-self: center; }
+  .balance-coefficient { width: 52px; min-height: 46px; }
+  .balance-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .balance-actions #balance-next { grid-column: 1 / -1; }
+}
+
 /* Кинематографиялық химия зертханасы — басты бет */
 .site-header {
   background: rgba(4, 13, 28, .96);

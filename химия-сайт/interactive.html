@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Интерактив — Химия LAB</title><link rel="stylesheet" href="css/style.css?v=20261209-quiz">
+  <title>Интерактив — Химия LAB</title><link rel="stylesheet" href="css/style.css?v=20261209-toolset">
 </head>
 <body class="inner-page">
   <header class="site-header"><nav class="nav container" aria-label="Негізгі мәзір">
@@ -32,8 +32,24 @@
         <button class="btn primary quiz-next" id="quiz-next" type="button" hidden>Келесі сұрақ <span>→</span></button>
       </section>
     </div></section>
+    <section class="section balance-section" aria-labelledby="balance-title">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Теңдеуді үйрену</p><h2 id="balance-title">Реакция теңестіру тренажері</h2><p>Әр заттың алдына коэффициент қойып, атомдар санын екі жақта теңестір.</p></div>
+        <div class="balance-card" id="balance-trainer">
+          <div class="balance-card-meta"><span id="balance-progress">1 / 6</span><span>Коэффициенттерді 1-ден 10-ға дейін енгіз</span></div>
+          <div class="balance-equation" id="balance-equation" aria-label="Теңестірілетін химиялық теңдеу"></div>
+          <div class="balance-actions">
+            <button class="btn primary" id="balance-check" type="button">Тексеру</button>
+            <button class="balance-hint-button" id="balance-hint-button" type="button">Ишара</button>
+            <button class="balance-next-button" id="balance-next" type="button" hidden>Келесі теңдеу →</button>
+          </div>
+          <p class="balance-hint" id="balance-hint" aria-live="polite" hidden></p>
+          <p class="balance-feedback" id="balance-feedback" aria-live="polite">Коэффициенттерді енгізіп, жауабыңды тексер.</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="footer"><div class="container footer-grid"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.svg" alt=""></span><span><strong>Химия</strong> LAB</span></a><p>Білім мен тәжірибені байланыстыратын виртуал зертхана.</p><p>© 2026 1-топ</p></div></footer>
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20261209-toolset"></script>
 </body>
 </html>

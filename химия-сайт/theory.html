@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Теория — Химия LAB</title>
-  <link rel="stylesheet" href="css/style.css?v=20261209-reaction">
+  <link rel="stylesheet" href="css/style.css?v=20261209-toolset">
 </head>
 <body class="inner-page">
   <header class="site-header"><nav class="nav container" aria-label="Негізгі мәзір">
@@ -16,7 +16,7 @@
   <main>
     <section class="page-banner"><div class="container"><p class="eyebrow">Негізгі білім</p><h1>Химия теориясы</h1><p>Негізгі ұғымдарды қысқа және түсінікті түрде қарастырайық.</p></div></section>
     <section class="section"><div class="container theory-layout">
-      <aside class="theory-nav"><strong>Беттер</strong><a href="#periodic">Периодтық кесте</a><a href="#reactions">Реакция түрлері</a><a href="#safety">Қауіпсіздік</a></aside>
+      <aside class="theory-nav"><strong>Беттер</strong><a href="#periodic">Периодтық кесте</a><a href="#reactions">Реакция түрлері</a><a href="#glossary">Химия сөздігі</a><a href="#safety">Қауіпсіздік</a></aside>
       <div class="theory-content">
         <article id="periodic" class="theory-block">
           <p class="eyebrow">01 / Элементтер</p><h2>Периодтық кесте</h2>
@@ -63,7 +63,7 @@
           </div>
           <section class="molecule-builder" aria-labelledby="molecule-builder-title">
             <div class="molecule-builder-heading">
-              <div><p class="eyebrow">Молекула құрастыру</p><h3 id="molecule-builder-title">Атомдарды модельге сүйреп апарыңыз</h3></div>
+              <div><p class="eyebrow">Молекула құрастыру</p><h3 id="molecule-builder-title">Атомды басып немесе сүйреп қос</h3></div>
               <button class="molecule-reset" id="molecule-reset" type="button">Тазалау ↻</button>
             </div>
             <div class="molecule-palette" aria-label="Атомдар">
@@ -75,7 +75,7 @@
               <button type="button" draggable="true" data-symbol="Cl" class="atom-token atom-cl" title="Хлор">Cl</button>
             </div>
             <div class="molecule-canvas" id="molecule-canvas" aria-live="polite">
-              <span class="molecule-placeholder">Атомдарды мына жерге сүйреңіз</span>
+              <span class="molecule-placeholder">Атомды басыңыз немесе сүйреңіз</span>
             </div>
             <div class="molecule-result" id="molecule-result">
               <span>Құрастырылған модель</span>
@@ -145,8 +145,23 @@
           </div>
           <div class="formula">2H₂ + O₂ <b>→</b> 2H₂O</div>
         </article>
+        <article id="glossary" class="theory-block chemistry-glossary">
+          <p class="eyebrow">03 / Терминдер</p><h2>Химия сөздігі</h2>
+          <p>Терминді басып, қысқа түсіндірмесін ашыңыз.</p>
+          <div class="glossary-grid">
+            <details class="glossary-item"><summary>Атом</summary><p>Химиялық элементтің қасиетін сақтайтын өте кішкентай бөлшек. Ядросы мен электрондары бар.</p></details>
+            <details class="glossary-item"><summary>Молекула</summary><p>Химиялық байланыспен бірігіп, заттың қасиетін сақтайтын атомдар тобы.</p></details>
+            <details class="glossary-item"><summary>Химиялық элемент</summary><p>Ядросындағы протон саны бірдей атомдардың түрі.</p></details>
+            <details class="glossary-item"><summary>Валенттілік</summary><p>Атомның басқа атомдармен химиялық байланыс түзу мүмкіндігін сипаттайды.</p></details>
+            <details class="glossary-item"><summary>Қышқыл</summary><p>Суда ерігенде сутек иондарын (H⁺) түзетін зат.</p></details>
+            <details class="glossary-item"><summary>Негіз</summary><p>Суда ерігенде гидроксид иондарын (OH⁻) түзетін зат.</p></details>
+            <details class="glossary-item"><summary>Катализатор</summary><p>Реакция жылдамдығын өзгертеді, бірақ реакция соңында өзі жұмсалмайды.</p></details>
+            <details class="glossary-item"><summary>Изотоп</summary><p>Протон саны бірдей, нейтрон саны әртүрлі бір элемент атомдары.</p></details>
+            <details class="glossary-item"><summary>pH</summary><p>Ерітіндінің қышқыл, бейтарап немесе сілтілі екенін сипаттайтын көрсеткіш.</p></details>
+          </div>
+        </article>
         <article id="safety" class="theory-block">
-          <p class="eyebrow">03 / Қауіпсіздік</p><h2>Зертхана ережелері</h2>
+          <p class="eyebrow">04 / Қауіпсіздік</p><h2>Зертхана ережелері</h2>
           <ul class="rule-list">
             <li>Белдемше немесе арнайы киім және көзілдірік кию.</li>
             <li>Химикаттарды ауызға апармау және иіс сезіп тексермеу.</li>
@@ -159,6 +174,6 @@
     </div></section>
   </main>
   <footer class="footer"><div class="container footer-grid"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.svg" alt=""></span><span><strong>Химия</strong> LAB</span></a><p>Білім мен тәжірибені байланыстыратын виртуал зертхана.</p><p>© 2026 1-топ</p></div></footer>
-  <script src="js/script.js"></script>
+    <script src="js/script.js?v=20261209-toolset"></script>
 </body>
 </html>
