@@ -466,6 +466,32 @@ ul {
   }
 }
 
+/* Навигациядағы бөлім белгішелері */
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nav-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  opacity: .82;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.nav-links a:hover .nav-icon,
+.nav-links a.active .nav-icon {
+  opacity: 1;
+}
+
+.nav-links a:hover .nav-icon {
+  transform: translateY(-1px);
+}
+
 /* ---------- Ішкі беттердің орналасуы ---------- */
 .theory-layout {
   display: grid;
