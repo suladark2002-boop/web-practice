@@ -1655,7 +1655,7 @@ details { background: var(--desk); border: 1px solid var(--line); border-radius:
 .safety-check-result.safe, .mistake-result.safe { background: #e2f6e8; color: #14633a; border-left: 5px solid var(--lime); }
 .safety-check-result.warning, .mistake-result.danger { background: #ffe9ea; color: #9c2330; border-left: 5px solid var(--litmus-red); }
 .virtual-progress { background: var(--navy); color: var(--sun); font-family: var(--font-mono); border-radius: 6px; }
-.virtual-progress-track span, .quiz-progress-track span { background: var(--spectrum); }
+.virtual-progress-track span, .quiz-progress-track span { background: #60d8eb; }
 .virtual-step-card h3 { font-family: var(--font-head); }
 
 /* ---------- 13. Квиз ---------- */
