@@ -618,6 +618,11 @@ ul {
   cursor: pointer;
 }
 
+.periodic-table .element[hidden],
+.series-table .element[hidden] {
+  display: none;
+}
+
 .element strong {
   font-size: 8px;
 }
